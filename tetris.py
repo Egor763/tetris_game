@@ -1,6 +1,6 @@
 import pygame
 
-from settings import Settings
+import settings
 from screen import Screen
 from events import Events
 
@@ -9,11 +9,9 @@ class Tetris:
     def __init__(self):
         pygame.init()
 
-        self.settings = Settings()
-
         self.clock = pygame.time.Clock()
 
-        self.screen = pygame.display.set_mode(self.settings.window_size)
+        self.screen = pygame.display.set_mode(settings.WINDOW_SIZE)
 
         self.screen_class = Screen(self.screen)
         self.events = Events(self.screen)
@@ -26,8 +24,6 @@ class Tetris:
         while True:
             self.screen_class.screen_game()
 
-            self.screen.fill(self.settings.background_color)
-            self.screen_class.handle_state_data()
             self.events.set_events()
             self.events.set_conditions_active_game()
 

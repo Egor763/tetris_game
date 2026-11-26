@@ -1,16 +1,16 @@
 import pygame.font
 
-from settings import Settings
+import settings
+from game_events import GameEvents
 
 
 class Buttons:
     # ! msg_active это "Завершить игру" а msg_inactive это "Играть"!!!
     def __init__(self, screen, msg_active, msg_inactive):
-        self.settings = Settings()
+        self.game_events = GameEvents(screen)
 
         self.screen = screen
         self.screen_rect = self.screen.get_rect()
-        self.game_active = self.settings.game_active
 
         self.button_width = 300
         self.button_height = 50
@@ -50,3 +50,17 @@ class Buttons:
         # отрисовка кнопки "Играть"
         self.screen.fill(self.button_inactive_color, self.rect_inactive)
         self.screen.blit(self.msg_inactive_image, self.msg_inactive_image_rect)
+
+    def exit_game_button(self, mouse_pos_active_button):
+        # функция срабатывает когда кликаю мышью по кнопке "Завершить игру"
+        button_clicked = self.rect_active.collidepoint(mouse_pos_active_button)
+
+        if button_clicked and settings.GAME_ACTIVE:
+            self.game_events.exit_game()
+
+    def start_game_button(self, mouse_pos_inactive_button):
+        # функция срабатывает когда кликаю мышью по кнопке "Играть"
+        button_clicked = self.rect_inactive.collidepoint(mouse_pos_inactive_button)
+
+        if button_clicked:
+            self.game_events.start_game()

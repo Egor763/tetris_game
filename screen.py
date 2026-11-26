@@ -1,37 +1,28 @@
 import pygame
 
-from settings import Settings
+import settings
 
 
 class Screen:
     def __init__(self, screen):
-        self.settings = Settings()
+        # settings = settings
 
         self.screen = screen
 
-        self.color_main_lines = self.settings.color_lines
-
-        self.vert_line_x_left = self.settings.x_start_area + 2
-        self.vert_line_x_right = self.settings.x_end_area - 2
-        self.x_start_area = self.settings.x_start_area
-        self.y_start_area = self.settings.y_start_area
-        self.x_end_area = self.settings.x_end_area
-        self.y_end_area = self.settings.y_end_area
-        self.background_color = self.settings.background_color
-        self.w_cell = self.settings.w_cell
-        self.h_cell = self.settings.h_cell
+        self.vert_line_x_left = settings.X_START_AREA + 2
+        self.vert_line_x_right = settings.X_END_AREA - 2
         self.font = pygame.font.SysFont("Arial", 15)
         self.text_color = "gray"
 
     # Функция перерисовки экрана
     def screen_game(self):
-        self.screen.fill(self.background_color)
+        self.screen.fill(settings.BACKGROUND_COLOR)
         self.handle_state_data()
         return self.screen
 
     # Функция удаления сетки (вызывается при завершении игры)
     def delete_grid(self):
-        if self.settings.game_active:
+        if settings.GAME_ACTIVE:
             self.handle_grid()
 
         # pygame.display.update()
@@ -39,30 +30,30 @@ class Screen:
     # Функция отрисовки сетки (вызывается при запуске игры)
     def handle_grid(self):
         color = (59, 59, 59)
-        y = self.y_start_area
-        x = self.x_start_area
+        y = settings.Y_START_AREA
+        x = settings.X_START_AREA
 
-        while y < self.y_end_area:
+        while y < settings.Y_END_AREA:
             pygame.draw.line(
                 self.screen,
                 color,
-                (self.x_start_area, y),
-                (self.x_end_area + 2, y),
+                (settings.X_START_AREA, y),
+                (settings.X_END_AREA + 2, y),
                 1,
             )
 
-            y = y + self.h_cell
+            y = y + settings.H_CELL
 
-        while x < self.x_end_area + 2:
+        while x < settings.X_END_AREA + 2:
             pygame.draw.line(
                 self.screen,
                 color,
-                (x, self.y_start_area),
-                (x, self.y_end_area),
+                (x, settings.Y_START_AREA),
+                (x, settings.Y_END_AREA),
                 1,
             )
 
-            x = x + self.w_cell
+            x = x + settings.W_CELL
 
     # Функция отработки данных
     def handle_state_data(self):
@@ -74,7 +65,7 @@ class Screen:
         self.high_score_text = self.font.render("Лучший счет", True, self.text_color)
         self.next = self.font.render("Следующий", True, self.text_color)
 
-        self.screen.blit(self.score_text, [550, self.y_start_area])
+        self.screen.blit(self.score_text, [550, settings.Y_START_AREA])
         self.screen.blit(self.level_text, [530, 70])
         self.screen.blit(self.blocks_text, [535, 120])
         self.screen.blit(self.high_score_text, [495, 180])
@@ -82,24 +73,24 @@ class Screen:
 
         pygame.draw.line(
             self.screen,
-            self.color_main_lines,
-            (self.vert_line_x_left, self.y_start_area),
-            (self.vert_line_x_left, self.y_end_area),
+            settings.COLOR_LINES,
+            (self.vert_line_x_left, settings.Y_START_AREA),
+            (self.vert_line_x_left, settings.Y_END_AREA),
             2,
         )
 
         pygame.draw.line(
             self.screen,
-            self.color_main_lines,
-            (self.x_start_area, self.y_end_area),
-            (self.x_end_area, self.y_end_area),
+            settings.COLOR_LINES,
+            (settings.X_START_AREA, settings.Y_END_AREA),
+            (settings.X_END_AREA, settings.Y_END_AREA),
             2,
         )
 
         pygame.draw.line(
             self.screen,
-            self.color_main_lines,
-            (self.vert_line_x_right, self.y_start_area),
-            (self.vert_line_x_right, self.y_end_area),
+            settings.COLOR_LINES,
+            (self.vert_line_x_right, settings.Y_START_AREA),
+            (self.vert_line_x_right, settings.Y_END_AREA),
             2,
         )

@@ -1,33 +1,31 @@
-class Settings:
-    def __init__(self):
-        self.W = 600
-        self.H = 700
-        self.window_size = (self.W, self.H)
-        self.color_lines = (255, 255, 255)
+W = 600
+H = 700
+WINDOW_SIZE = (W, H)
+COLOR_LINES = (255, 255, 255)
 
-        # Границы игровой области
-        self.y_start_area = 10
-        self.x_start_area = 50
-        self.y_end_area = 610
-        self.x_end_area = 350
+# Границы игровой области
+Y_START_AREA = 10
+X_START_AREA = 50
+Y_END_AREA = 610
+X_END_AREA = 350
 
-        # Размеры ячеек
-        self.w_cell = 30
-        self.h_cell = 30
+# Размеры ячеек
+W_CELL = 30
+H_CELL = 30
 
-        self.background_color = (0, 0, 0)
+BACKGROUND_COLOR = (0, 0, 0)
 
-        # активность игры
-        self.game_active = True
+# активность игры
+GAME_ACTIVE = True
 
-        self.current_block = {
-            "num": 7,
-            "position": True,
-            "coord": [170, 10],
-            "cells_block": (0, 0),
-            "count_block_screen": 0,
-        }
+CURRENT_BLOCK = {
+    "num": 7,
+    "position": True,
+    "coord": [170, 10],
+    "cells_block": (0, 0),
+    "count_block_screen": 0,
+}
 
-        self.key_button = ""
+KEY_BUTTON = ""
 
-        self.coords_blocks = {}
+COORDS_BLOCKS = {}
