@@ -1,18 +1,22 @@
-# import pygame
+import pygame
 
-# from settings import Settings
-# from blocks import Blocks
-
-
-# class Cube:
-#     def __init__(self, screen):
-#         self.settings = Settings()
-#         self.blocks = Blocks(screen)
+import settings
+from blocks import Blocks
 
 
-#     def move_cube(self):
-#         settings.CURRENT_BLOCK["coord"][1] += settings.H_CELL
+class Cube:
+    def __init__(self, screen):
+        self.blocks = Blocks(screen)
 
-#     def draw_squares(self):
-#         if settings.GAME_ACTIVE:
-#             self.blocks.draw_figurs()
+    def move_cube(self):
+        # settings.CURRENT_BLOCK["coord"][1] += settings.H_CELL
+
+        if (
+            settings.CURRENT_BLOCK["coord"][1]
+            < settings.Y_END_AREA - settings.H_CELL * 2
+        ):
+            settings.CURRENT_BLOCK["coord"][1] += settings.H_CELL
+
+    def draw_squares(self):
+        if settings.GAME_ACTIVE:
+            self.blocks.draw_figurs()

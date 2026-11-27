@@ -1,3 +1,5 @@
+import random
+
 W = 600
 H = 700
 WINDOW_SIZE = (W, H)
@@ -29,3 +31,7 @@ CURRENT_BLOCK = {
 KEY_BUTTON = ""
 
 COORDS_BLOCKS = {}
+
+NUM_BLOCK = random.randrange(1, 8)
+
+FIGURS = {}
