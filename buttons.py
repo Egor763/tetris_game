@@ -28,9 +28,12 @@ class Buttons:
         self.button_inactive_msg(msg_inactive)
 
     def button_active_msg(self, msg_active):
+        # установка шрифта текста на кнопках
         self.msg_active_image = self.font.render(
             msg_active, True, self.text_color, self.button_active_color
         )
+
+        # координаты текста на кнопках
         self.msg_active_image_rect = self.msg_active_image.get_rect()
         self.msg_active_image_rect.center = self.rect_active.center
 
@@ -54,13 +57,21 @@ class Buttons:
     def exit_game_button(self, mouse_pos_active_button):
         # функция срабатывает когда кликаю мышью по кнопке "Завершить игру"
         button_clicked = self.rect_active.collidepoint(mouse_pos_active_button)
-
+        # выход из игры сработает при нажатии на кнопку "Завершить игру" и если игра в активном состоянии
         if button_clicked and settings.GAME_ACTIVE:
             self.game_events.exit_game()
 
     def start_game_button(self, mouse_pos_inactive_button):
         # функция срабатывает когда кликаю мышью по кнопке "Играть"
         button_clicked = self.rect_inactive.collidepoint(mouse_pos_inactive_button)
-
+        # запуск игры сработает при нажатии на кнопку "Играть" и если игры в неактивном состоянии
         if button_clicked:
             self.game_events.start_game()
+
+    def search_button_active_coords(self):
+        mouse_pos_active_button = pygame.mouse.get_pos()
+        self.exit_game_button(mouse_pos_active_button)
+
+    def search_button_inactive_coords(self):
+        mouse_pos_inactive_button = pygame.mouse.get_pos()
+        self.start_game_button(mouse_pos_inactive_button)

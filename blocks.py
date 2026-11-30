@@ -18,51 +18,46 @@ class Blocks:
         self.gray = (128, 128, 128)
         self.green = (0, 128, 0)
 
-    # def draw_figurs(self):
-    #     self.square = pygame.draw.rect(
-    #         self.screen,
-    #         self.green,
-    #         (
-    #             settings.CURRENT_BLOCK["coord"][0],
-    #             settings.CURRENT_BLOCK["coord"][1],
-    #             settings.W_CELL,
-    #             settings.H_CELL,
-    #         ),
-    #     )
-
-    def create_block(self, block_verticle, coord, num_block):
+    def create_block(self, initial_position_block, coord, num_block):
+        # функция создания блоков
         if num_block == 1:
-            self.block_1(block_verticle, coord)
+            self.block_1(initial_position_block, coord)
 
         if num_block == 2:
-            self.block_2(block_verticle, coord)
+            self.block_2(initial_position_block, coord)
 
         if num_block == 3:
-            self.block_3(block_verticle, coord)
+            self.block_3(initial_position_block, coord)
 
         if num_block == 4:
-            self.block_4(block_verticle, coord)
+            self.block_4(initial_position_block, coord)
 
         if num_block == 5:
-            self.block_5(block_verticle, coord)
+            self.block_5(initial_position_block, coord)
 
         if num_block == 6:
-            self.block_6(block_verticle, coord)
+            self.block_6(initial_position_block, coord)
 
         if num_block == 7:
-            self.block_7(block_verticle, coord)
+            self.block_7(initial_position_block, coord)
 
-    def block_1(self, block_verticle, coord):
+    def block_1(self, initial_position_block, coord):
+        # функция создания блока 1
         count = 1
 
+        # координаты
         x = coord[0]
         y = coord[1]
 
-        if block_verticle:
+        if initial_position_block:
+            # условие начального положения блока
             settings.CURRENT_BLOCK["cells_block"] = (1, 4, 4)
             while count < 5:
+                # добавление блока в словарь coords_blocks
                 settings.COORDS_BLOCKS[f"{count}"] = [x + settings.W_CELL, "red"]
+                # вызов функции square_item
                 self.screen_class.square_item("red", (x + settings.W_CELL, y))
+                # изменение координат
                 y += settings.H_CELL
 
                 count += 1
@@ -70,6 +65,7 @@ class Blocks:
             pygame.display.update()
 
         else:
+            # условие положения блока после поворота
             settings.CURRENT_BLOCK["cells_coord"] = (4, 1, 4)
             while count < 5:
                 settings.COORDS_BLOCKS[f"{count}"] = [x, y, "red"]
@@ -80,12 +76,12 @@ class Blocks:
 
             pygame.display.update()
 
-    def block_2(self, block_verticle, coord):
+    def block_2(self, initial_position_block, coord):
         count = 1
         x = coord[0]
         y = coord[1]
 
-        if block_verticle:
+        if initial_position_block:
             settings.CURRENT_BLOCK["cells_block"] = (2, 3, 3)
 
             while count < 5:
@@ -105,7 +101,7 @@ class Blocks:
 
                 count += 1
 
-            pygame.dipslay.update()
+            pygame.display.update()
 
         else:
             settings.CURRENT_BLOCK["cells_block"] = (3, 2, 3)
@@ -129,13 +125,13 @@ class Blocks:
 
             pygame.display.update()
 
-    def block_3(self, block_verticle, coord):
+    def block_3(self, initial_position_block, coord):
         count = 1
 
         x = coord[0]
         y = coord[1]
 
-        if block_verticle:
+        if initial_position_block:
             settings.CURRENT_BLOCK["cells_block"] = (3, 2, 3)
 
             while count < 5:
@@ -207,12 +203,12 @@ class Blocks:
 
             pygame.display.update()
 
-    def block_4(self, block_verticle, coord):
+    def block_4(self, initial_position_block, coord):
         count = 1
         x = coord[0]
         y = coord[1]
 
-        if block_verticle:
+        if initial_position_block:
             settings.CURRENT_BLOCK["cells_block"] = (2, 3, 3)
 
             while count < 5:
@@ -220,7 +216,7 @@ class Blocks:
                     settings.COORDS_BLOCKS[f"{count}"] = [x, y, "yellow"]
                     self.screen_class.square_item("yellow", (x, y))
 
-                    y += self.h_cell
+                    y += settings.H_CELL
 
                 else:
                     settings.COORDS_BLOCKS["4"] = [
@@ -258,7 +254,7 @@ class Blocks:
 
             pygame.dipslay.update()
 
-    def block_5(self, block_verticle, coord):
+    def block_5(self, initial_position_block, coord):
         count = 1
 
         x = coord[0]
@@ -293,13 +289,13 @@ class Blocks:
 
         pygame.display.update()
 
-    def block_6(self, block_verticle, coord):
+    def block_6(self, initial_position_block, coord):
         count = 1
 
         x = coord[0]
         y = coord[1]
 
-        if block_verticle:
+        if initial_position_block:
             settings.CURRENT_BLOCK["cells_block"] = (3, 2, 3)
 
             while count < 5:
@@ -324,7 +320,7 @@ class Blocks:
                         "gray",
                     ]
                     self.screen_class.square_item(
-                        "gray", (x + settings.W_CELL, y + settings.H_CELL)
+                        "gray", (x + settings.W_CELL * 2, y + settings.H_CELL)
                     )
 
                 if count == 4:
@@ -371,13 +367,13 @@ class Blocks:
 
             pygame.display.update()
 
-    def block_7(self, block_verticle, coord):
+    def block_7(self, initial_position_block, coord):
         count = 1
 
         x = coord[0]
         y = coord[1]
 
-        if block_verticle:
+        if initial_position_block:
             settings.CURRENT_BLOCK["cells_block"] = (3, 2, 3)
 
             while count < 5:

@@ -15,11 +15,13 @@ X_END_AREA = 350
 W_CELL = 30
 H_CELL = 30
 
+# цвет экрана
 BACKGROUND_COLOR = (0, 0, 0)
 
 # активность игры
 GAME_ACTIVE = True
 
+# словарь данных о блоках
 CURRENT_BLOCK = {
     "num": 7,
     "position": True,
@@ -28,10 +30,14 @@ CURRENT_BLOCK = {
     "count_block_screen": 0,
 }
 
+# ключ кнопки
 KEY_BUTTON = ""
 
+# словарь в котором указаны цвет блока и его координаты
 COORDS_BLOCKS = {}
 
+# номер блока
 NUM_BLOCK = random.randrange(1, 8)
 
+# словарь фигур
 FIGURS = {}

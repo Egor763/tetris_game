@@ -9,8 +9,8 @@ class Screen:
 
         self.screen = screen
 
-        self.vert_line_x_left = settings.X_START_AREA + 2
-        self.vert_line_x_right = settings.X_END_AREA - 2
+        self.vert_line_x_left = settings.X_START_AREA - 2
+        self.vert_line_x_right = settings.X_END_AREA + 2.75
         self.font = pygame.font.SysFont("Arial", 15)
         self.text_color = "gray"
         self.border_width = 1
@@ -23,6 +23,7 @@ class Screen:
 
     # Функция удаления сетки (вызывается при завершении игры)
     def delete_grid(self):
+        # если игра активна то срабатывает функция handle_grid отрисовка сетки
         if settings.GAME_ACTIVE:
             self.handle_grid()
 
@@ -83,8 +84,8 @@ class Screen:
         pygame.draw.line(
             self.screen,
             settings.COLOR_LINES,
-            (settings.X_START_AREA, settings.Y_END_AREA),
-            (settings.X_END_AREA, settings.Y_END_AREA),
+            (settings.X_START_AREA, settings.Y_END_AREA + 1),
+            (settings.X_END_AREA, settings.Y_END_AREA + 1),
             2,
         )
 
@@ -97,6 +98,7 @@ class Screen:
         )
 
     def square_item(self, square_color, coord):
+        # функция добавления блоков
         if square_color == "red":
             color = (255, 0, 0)
             color_light = (151, 151, 255)

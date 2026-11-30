@@ -9,8 +9,7 @@ class Cube:
         self.blocks = Blocks(screen)
 
     def move_cube(self):
-        # settings.CURRENT_BLOCK["coord"][1] += settings.H_CELL
-
+        # изменение координат блока
         if (
             settings.CURRENT_BLOCK["coord"][1]
             < settings.Y_END_AREA - settings.H_CELL * 2
@@ -18,5 +17,6 @@ class Cube:
             settings.CURRENT_BLOCK["coord"][1] += settings.H_CELL
 
     def draw_squares(self):
+        # отрисовка блока
         if settings.GAME_ACTIVE:
             self.blocks.draw_figurs()

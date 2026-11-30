@@ -16,71 +16,91 @@ class Events:
 
         # таймер
         self.USEREVENT = pygame.USEREVENT
-        self.delay_time = 300
+        self.delay_time = 400
         pygame.time.set_timer(self.USEREVENT, self.delay_time)
 
     def set_events(self):
         # функция установки событий
         for event in pygame.event.get():
+            # выход из окна pygame кликом мыши на крестик
             if event.type == pygame.QUIT:
                 pygame.quit()
                 exit()
 
             elif event.type == pygame.KEYDOWN:
+                # выход из окна pygame при нажатии на esc
                 if event.key == pygame.K_ESCAPE:
                     exit()
 
                 if settings.GAME_ACTIVE:
+                    # выход из игры при нажатии на i (сработает только если игра активна (game_active = True))
                     if event.key == pygame.K_i:
                         self.game_events.exit_game()
 
                 else:
+                    # запуск игры при нажатии на enter (сработает только если игра неактивна (game_active = False))
                     if event.key == pygame.K_RETURN:
                         self.game_events.start_game()
 
+                # перемещение блока влево при нажатии на стрелку влево
                 if event.key == pygame.K_LEFT:
-                    if settings.CURRENT_BLOCK["coord"][0] > settings.X_START_AREA:
-                        settings.CURRENT_BLOCK["coord"][0] -= settings.W_CELL
-                        settings.KEY_BUTTON = "left"
+                    self.game_events.move_left_by_arrow()
                     pygame.time.set_timer(self.USEREVENT, 0)
 
+                # перемещние блока вправо при нажатии на стрелку вправо
                 elif event.key == pygame.K_RIGHT:
-                    if (
-                        settings.CURRENT_BLOCK["coord"][0]
-                        < settings.X_END_AREA - settings.W_CELL * 3
-                    ):
-                        settings.CURRENT_BLOCK["coord"][0] += settings.W_CELL
-                        settings.KEY_BUTTON = "right"
+                    self.game_events.move_right_by_arrow()
                     pygame.time.set_timer(self.USEREVENT, 0)
 
+                # поворот блока при нажатии на пробел
+                elif event.key == pygame.K_SPACE:
+                    self.game_events.return_block()
+
+                # падение блока вниз при нажатии на стрелку вниз
+                elif event.key == pygame.K_DOWN:
+                    self.game_events.lowering_block_by_arrow()
+
+                # пауза при нажатии на l
+                elif event.key == pygame.K_l:
+                    pygame.time.set_timer(self.USEREVENT, 0)
+
+                # воспроизведение при нажатии на p
+                elif event.key == pygame.K_p:
+                    pygame.time.set_timer(self.USEREVENT, self.delay_time)
             elif event.type == pygame.KEYUP:
+                # блок перестает смещатся влево при отпускании стрелки влево
                 if event.key == pygame.K_LEFT:
                     settings.KEY_BUTTON = ""
                     pygame.time.set_timer(self.USEREVENT, self.delay_time)
 
+                # блок перестает смещатся вправо при отпускании стрелки вправо
                 elif event.key == pygame.K_RIGHT:
                     settings.KEY_BUTTON = ""
                     pygame.time.set_timer(self.USEREVENT, self.delay_time)
 
+                # elif event.key == pygame.K_DOWN:
+                #     pygame.time.set_timer(self.USEREVENT, self.delay_time)
+
+            # опускание блока вниз таймером USEREVENT
             elif event.type == self.USEREVENT and not bool(settings.KEY_BUTTON):
                 self.cube.move_cube()
 
             elif event.type == pygame.MOUSEBUTTONDOWN:
+                # выход из игры при нажатии на кнопку "Завершить игру"
                 if self.buttons.rect_active.collidepoint(event.pos):
-                    mouse_pos_active_button = pygame.mouse.get_pos()
-                    self.buttons.exit_game_button(mouse_pos_active_button)
+                    self.buttons.search_button_active_coords()
 
                 elif self.buttons.rect_inactive.collidepoint(event.pos):
-                    mouse_pos_inactive_button = pygame.mouse.get_pos()
-                    self.buttons.start_game_button(mouse_pos_inactive_button)
+                    self.buttons.search_button_inactive_coords()
 
     def set_conditions_active_game(self):
         # функция установки условий активности игры
-        print(settings.GAME_ACTIVE)
         if settings.GAME_ACTIVE:
+            # если игра активна то отрисовывается сетка кнопка "Завершить игру" и блок
             self.screen_class.handle_grid()
             self.buttons.draw_active_button()
             self.cube.draw_squares()
 
         else:
+            # если игра неактивна то отрисовывается кнопка "Играть"
             self.buttons.draw_inactive_button()

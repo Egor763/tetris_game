@@ -24,7 +24,9 @@ class Tetris:
         while True:
             self.screen_class.screen_game()
 
+            # вызов функции всех событий
             self.events.set_events()
+            # вызов функции установки условий активности игры
             self.events.set_conditions_active_game()
 
             pygame.display.flip()
