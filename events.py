@@ -3,21 +3,30 @@ import pygame
 import settings
 from screen import Screen
 from buttons import Buttons
-from game_events import GameEvents
+
+# from game_events import GameEvents
 from cube import Cube
+from move_blocks import MoveBlocks
 
 
 class Events:
     def __init__(self, screen):
         self.screen_class = Screen(screen)
-        self.buttons = Buttons(screen, "Завершить игру", "Играть")
-        self.game_events = GameEvents(screen)
+        self.game_events = None
+        self.buttons = Buttons(screen, "Завершить игру", "Играть", self.game_events)
         self.cube = Cube(screen)
+        self.move_blocks = MoveBlocks(screen)
 
         # таймер
         self.USEREVENT = pygame.USEREVENT
         self.delay_time = 400
+        # pygame.time.set_timer(self.USEREVENT, self.delay_time)
+
+    def start_timer(self):
         pygame.time.set_timer(self.USEREVENT, self.delay_time)
+
+    def stop_timer(self):
+        pygame.time.set_timer(self.USEREVENT, 0)
 
     def set_events(self):
         # функция установки событий
@@ -81,9 +90,14 @@ class Events:
                 # elif event.key == pygame.K_DOWN:
                 #     pygame.time.set_timer(self.USEREVENT, self.delay_time)
 
-            # опускание блока вниз таймером USEREVENT
-            elif event.type == self.USEREVENT and not bool(settings.KEY_BUTTON):
+                # опускание блока вниз таймером USEREVENT
+            elif (
+                event.type == self.USEREVENT
+                and not bool(settings.KEY_BUTTON)
+                and settings.GAME_ACTIVE
+            ):
                 self.cube.move_cube()
+                self.move_blocks.move_down_block()
 
             elif event.type == pygame.MOUSEBUTTONDOWN:
                 # выход из игры при нажатии на кнопку "Завершить игру"

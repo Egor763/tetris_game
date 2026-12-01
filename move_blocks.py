@@ -1,33 +1,50 @@
-# import pygame
+import pygame
+import random
 
-# from settings import Settings
-# from blocks import Blocks
+import settings
+from blocks import Blocks
+from cube import Cube
 
 
-# class MoveBlocks:
-#     def __init__(self, screen):
-#         self.settings = Settings()
-#         self.blocks = Blocks(screen)
+class MoveBlocks:
+    def __init__(self, screen):
+        self.blocks = Blocks(screen)
+        self.cube = Cube(screen)
 
-#         self.y_start_area = self.settings.y_start_area
-#         self.y_end_area = self.settings.y_end_area
-#         self.h_cell = self.settings.h_cell
-#         self.current_block = self.settings.current_block
+    # def change_coord(self, initial_coord):
+    #     y = initial_coord + settings.H_CELL
+    #     return y
 
-#     # Функция изменения координат (пока только print)
-#     def change_coord(self, initial_coord):
-#         print(initial_coord)
-#         # y = initial_coord + self.h_cell
-#         # return y
+    def add_figure(self):
+        if len(settings.COORDS_BLOCKS) > 0:
+            for coord in settings.COORDS_BLOCKS.values():
+                for key, value in settings.FIGURS.items():
+                    if key == str(coord[0]):
+                        value.append(coord)
+                        settings.COORDS_BLOCKS = {}
 
-#     # Функция с помощью которой блок будет двигаться вниз
-#     def move_down_block(self, coords_blocks):
-#         self.coords_blocks = coords_blocks
-#         self.blocks.draw_figurs()
+            settings.CURRENT_BLOCK["coord"][1] = settings.Y_START_AREA
+            settings.CURRENT_BLOCK["num"] = settings.NUM_BLOCK
+            settings.NUM_BLOCK = random.randrange(1, 8)
+            print(settings.NUM_BLOCK)
 
-#         print(self.current_block["coord"][1])
+    def move_down_block(self):
+        self.blocks.draw_figurs()
 
-#         # if self.current_block["coord"][1] + self.h_cell < self.y_end_area:
-#         #     self.current_block["coord"][1] = self.change_coord(
-#         #         self.current_block["coord"]
-#         #     )
+        if (
+            settings.CURRENT_BLOCK["coord"][1]
+            + settings.H_CELL * settings.CURRENT_BLOCK["cells_block"][1]
+            < settings.Y_START_AREA
+        ):
+            settings.CURRENT_BLOCK["coord"][1] = self.cube.move_cube(
+                settings.CURRENT_BLOCK["coord"]
+            )
+            print("--- Отрабатывает если ---")
+
+        elif (
+            settings.CURRENT_BLOCK["coord"][1]
+            + settings.H_CELL * settings.CURRENT_BLOCK["cells_block"][1]
+            == settings.Y_END_AREA
+        ):
+            self.add_figure()
+            print("--- Отбрабатывает иначе ---")

@@ -4,16 +4,16 @@ from screen import Screen
 
 
 class GameEvents:
-    def __init__(self, screen):
+    def __init__(self, screen, events, game):
         self.screen_class = Screen(screen)
 
-    def exit_game(self):
+    def exit_game(self, events):
         # функция выхода из игры
         # при нажатии на i или на кнопку "Завершить игру" ключ game_active меняется с True на False и удаляется игровое поле
         settings.GAME_ACTIVE = False
         self.screen_class.delete_grid()
 
-    def start_game(self):
+    def start_game(self, events):
         # функция начала игры
         # при нажатии на enter или на кнопку "Играть" ключ game_active меняется с False на True и добавляется сетка
         settings.GAME_ACTIVE = True

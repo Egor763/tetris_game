@@ -15,6 +15,7 @@ class Cube:
             < settings.Y_END_AREA - settings.H_CELL * 2
         ):
             settings.CURRENT_BLOCK["coord"][1] += settings.H_CELL
+            print(settings.CURRENT_BLOCK["coord"][1])
 
     def draw_squares(self):
         # отрисовка блока

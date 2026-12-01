@@ -3,6 +3,9 @@ import pygame
 import settings
 from screen import Screen
 from events import Events
+from game_events import GameEvents
+
+from buttons import Buttons
 
 
 class Tetris:
@@ -15,6 +18,11 @@ class Tetris:
 
         self.screen_class = Screen(self.screen)
         self.events = Events(self.screen)
+        msg_active = "Завершить игру"
+        msg_inactive = "Играть"
+        self.game_events = GameEvents(self.screen, self.events, self)
+        self.events.game_events = self.game_events
+        buttons = Buttons(self.screen, msg_active, msg_inactive, self.game_events)
 
         self.screen_class.screen_game()
 

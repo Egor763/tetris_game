@@ -62,7 +62,7 @@ class Blocks:
 
                 count += 1
 
-            pygame.display.update()
+            # pygame.display.update()
 
         else:
             # условие положения блока после поворота
@@ -74,7 +74,7 @@ class Blocks:
 
                 count += 1
 
-            pygame.display.update()
+            # pygame.display.update()
 
     def block_2(self, initial_position_block, coord):
         count = 1
@@ -101,7 +101,7 @@ class Blocks:
 
                 count += 1
 
-            pygame.display.update()
+            # pygame.display.update()
 
         else:
             settings.CURRENT_BLOCK["cells_block"] = (3, 2, 3)
@@ -123,7 +123,7 @@ class Blocks:
 
                 count += 1
 
-            pygame.display.update()
+            # pygame.display.update()
 
     def block_3(self, initial_position_block, coord):
         count = 1
@@ -165,7 +165,7 @@ class Blocks:
 
                 count += 1
 
-            pygame.display.update()
+            # pygame.display.update()
 
         else:
             settings.CURRENT_BLOCK["cells_block"] = (2, 3, 3)
@@ -201,7 +201,7 @@ class Blocks:
 
                 count += 1
 
-            pygame.display.update()
+            # pygame.display.update()
 
     def block_4(self, initial_position_block, coord):
         count = 1
@@ -230,7 +230,7 @@ class Blocks:
 
                 count += 1
 
-            pygame.display.update()
+            # pygame.display.update()
 
         else:
             settings.CURRENT_BLOCK["cells_block"] = (3, 2, 3)
@@ -329,7 +329,7 @@ class Blocks:
 
                 count += 1
 
-            pygame.display.update()
+            # pygame.display.update()
 
         else:
             settings.CURRENT_BLOCK["cells_block"] = (2, 3, 3)
@@ -365,7 +365,7 @@ class Blocks:
 
                 count += 1
 
-            pygame.display.update()
+            # pygame.display.update()
 
     def block_7(self, initial_position_block, coord):
         count = 1
@@ -407,7 +407,7 @@ class Blocks:
 
                 count += 1
 
-            pygame.display.update()
+            # pygame.display.update()
 
         else:
             settings.CURRENT_BLOCK["cells_block"] = (2, 3, 3)
@@ -443,7 +443,7 @@ class Blocks:
 
                 count += 1
 
-            pygame.display.update()
+            # pygame.display.update()
 
     def draw_figurs(self):
         # отрисовка сохраненных квадратов

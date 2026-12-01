@@ -1,13 +1,12 @@
 import pygame.font
 
 import settings
-from game_events import GameEvents
 
 
 class Buttons:
     # ! msg_active это "Завершить игру" а msg_inactive это "Играть"!!!
-    def __init__(self, screen, msg_active, msg_inactive):
-        self.game_events = GameEvents(screen)
+    def __init__(self, screen, msg_active, msg_inactive, game_events):
+        self.game_events = game_events
 
         self.screen = screen
         self.screen_rect = self.screen.get_rect()
