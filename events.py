@@ -4,7 +4,7 @@ import settings
 from screen import Screen
 from buttons import Buttons
 
-# from game_events import GameEvents
+from game_events import GameEvents
 from cube import Cube
 from move_blocks import MoveBlocks
 
@@ -12,7 +12,7 @@ from move_blocks import MoveBlocks
 class Events:
     def __init__(self, screen):
         self.screen_class = Screen(screen)
-        self.game_events = None
+        self.game_events = GameEvents(screen)
         self.buttons = Buttons(screen, "Завершить игру", "Играть", self.game_events)
         self.cube = Cube(screen)
         self.move_blocks = MoveBlocks(screen)
@@ -20,13 +20,13 @@ class Events:
         # таймер
         self.USEREVENT = pygame.USEREVENT
         self.delay_time = 400
-        # pygame.time.set_timer(self.USEREVENT, self.delay_time)
-
-    def start_timer(self):
         pygame.time.set_timer(self.USEREVENT, self.delay_time)
 
-    def stop_timer(self):
-        pygame.time.set_timer(self.USEREVENT, 0)
+    # def start_timer(self):
+    #     pygame.time.set_timer(self.USEREVENT, self.delay_time)
+
+    # def stop_timer(self):
+    #     pygame.time.set_timer(self.USEREVENT, 0)
 
     def set_events(self):
         # функция установки событий
@@ -76,6 +76,7 @@ class Events:
                 # воспроизведение при нажатии на p
                 elif event.key == pygame.K_p:
                     pygame.time.set_timer(self.USEREVENT, self.delay_time)
+
             elif event.type == pygame.KEYUP:
                 # блок перестает смещатся влево при отпускании стрелки влево
                 if event.key == pygame.K_LEFT:

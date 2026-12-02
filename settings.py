@@ -36,8 +36,26 @@ KEY_BUTTON = ""
 # словарь в котором указаны цвет блока и его координаты
 COORDS_BLOCKS = {}
 
+STRUCT_BLOCKS = {
+    "7": {
+        "g": [
+            [0, 0],
+            [W_CELL, 0],
+            [W_CELL, H_CELL],
+            [W_CELL * 2, H_CELL],
+        ],
+        # "v":
+        "color": {
+            "color": "green",
+            "color_init": (0, 128, 0),
+            "color_light": (125, 255, 125),
+            "color_dark": (0, 92, 0),
+        },
+    }
+}
+
 # номер блока
 NUM_BLOCK = random.randrange(1, 8)
 
-# словарь фигур
+# словарь сохраненных фигур
 FIGURS = {}

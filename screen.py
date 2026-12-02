@@ -5,8 +5,6 @@ import settings
 
 class Screen:
     def __init__(self, screen):
-        # settings = settings
-
         self.screen = screen
 
         self.vert_line_x_left = settings.X_START_AREA - 2
@@ -21,15 +19,13 @@ class Screen:
         self.handle_state_data()
         return self.screen
 
-    # Функция удаления сетки (вызывается при завершении игры)
+    # Функция удаления сетки (вызывается при запуске игры)
     def delete_grid(self):
-        # если игра активна то срабатывает функция handle_grid отрисовка сетки
+        # если игра активна то срабатывает функция handle_grid (отрисовка сетки)
         if settings.GAME_ACTIVE:
             self.handle_grid()
 
-        # pygame.display.update()
-
-    # Функция отрисовки сетки (вызывается при запуске игры)
+    # Функция отрисовки сетки (срабатывает когда игра активна)
     def handle_grid(self):
         color = (59, 59, 59)
         y = settings.Y_START_AREA
@@ -41,7 +37,7 @@ class Screen:
                 color,
                 (settings.X_START_AREA, y),
                 (settings.X_END_AREA + 2, y),
-                1,
+                self.border_width,
             )
 
             y = y + settings.H_CELL
@@ -52,15 +48,13 @@ class Screen:
                 color,
                 (x, settings.Y_START_AREA),
                 (x, settings.Y_END_AREA),
-                1,
+                self.border_width,
             )
 
             x = x + settings.W_CELL
 
-    # Функция отработки данных
+    # Функция обработки данных
     def handle_state_data(self):
-        # self.handle_grid()
-
         self.score_text = self.font.render("Счет", True, self.text_color)
         self.level_text = self.font.render("Уровень", True, self.text_color)
         self.blocks_text = self.font.render("Блоков", True, self.text_color)
@@ -97,75 +91,4 @@ class Screen:
             2,
         )
 
-    def square_item(self, square_color, coord):
-        # функция добавления блоков
-        if square_color == "red":
-            color = (255, 0, 0)
-            color_light = (151, 151, 255)
-            color_dark = (0, 0, 130)
-
-        elif square_color == "purple":
-            color = (139, 0, 255)
-            color_light = (255, 0, 255)
-            color_dark = (95, 0, 95)
-
-        elif square_color == "dark_blue":
-            color = (0, 0, 255)
-            color_light = (255, 142, 142)
-            color_dark = (119, 0, 0)
-
-        elif square_color == "yellow":
-            color = (255, 255, 0)
-            color_light = (255, 237, 157)
-            color_dark = (110, 96, 32)
-
-        elif square_color == "blue":
-            color = (53, 153, 252)
-            color_light = (169, 212, 255)
-            color_dark = (59, 86, 113)
-
-        elif square_color == "gray":
-            color = (164, 171, 187)
-            color_light = (255, 255, 255)
-            color_dark = (132, 132, 132)
-
-        elif square_color == "green":
-            color = (0, 128, 0)
-            color_light = (125, 255, 125)
-            color_dark = (0, 92, 0)
-
-        size_rect = 29
-        x = coord[0]
-        y = coord[1]
-
-        pygame.draw.rect(
-            self.screen, color, (x + 1, y + 1, settings.W_CELL - 2, settings.H_CELL - 2)
-        )
-
-        # низ
-        pygame.draw.line(
-            self.screen,
-            color_dark,
-            (x, y + size_rect),
-            (x + size_rect, y + size_rect),
-            self.border_width,
-        )
-
-        # левая
-        pygame.draw.line(
-            self.screen, color_light, (x, y), (x, y + size_rect), self.border_width
-        )
-
-        # правая
-        pygame.draw.line(
-            self.screen,
-            color_dark,
-            (x + size_rect, y),
-            (x + size_rect, y + size_rect),
-            self.border_width,
-        )
-
-        # верх
-        pygame.draw.line(
-            self.screen, color_light, (x, y), (x + size_rect, y), self.border_width
-        )
+    # Функция добавления блоков
