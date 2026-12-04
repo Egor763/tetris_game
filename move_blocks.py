@@ -8,8 +8,8 @@ from cube import Cube
 
 class MoveBlocks:
     def __init__(self, screen):
-        self.blocks = Blocks(screen)
         self.cube = Cube(screen)
+        self.blocks = Blocks(screen, self.cube)
 
     def add_figure(self):
         # функция добавления фигуры

@@ -6,7 +6,7 @@ from blocks import Blocks
 
 class Cube:
     def __init__(self, screen):
-        self.blocks = Blocks(screen)
+        self.blocks = Blocks(screen, self)
 
     def move_cube(self):
         # изменение координат блока
@@ -15,7 +15,6 @@ class Cube:
             < settings.Y_END_AREA - settings.H_CELL * 2
         ):
             settings.CURRENT_BLOCK["coord"][1] += settings.H_CELL
-            print(settings.CURRENT_BLOCK["coord"][1])
 
     def draw_cube(self, num_fig, x, y):
         # if square_color == "red":

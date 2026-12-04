@@ -90,5 +90,3 @@ class Screen:
             (self.vert_line_x_right, settings.Y_END_AREA),
             2,
         )
-
-    # Функция добавления блоков

@@ -22,12 +22,6 @@ class Events:
         self.delay_time = 400
         pygame.time.set_timer(self.USEREVENT, self.delay_time)
 
-    # def start_timer(self):
-    #     pygame.time.set_timer(self.USEREVENT, self.delay_time)
-
-    # def stop_timer(self):
-    #     pygame.time.set_timer(self.USEREVENT, 0)
-
     def set_events(self):
         # функция установки событий
         for event in pygame.event.get():
