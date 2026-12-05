@@ -21,9 +21,9 @@ class Blocks:
 
     def create_block(self, initial_position_block, coord, num_block):
         # функция создания блоков
-
         if num_block == 7:
             # self.block_7(initial_position_block, coord)
+            # вызов функции всех блоков
             self.all_blocks(
                 settings.CURRENT_BLOCK["num"], settings.STRUCT_BLOCKS["7"]["g"]
             )
