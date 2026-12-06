@@ -32,6 +32,7 @@ class Blocks:
         # функция всех блоков
         count = 1
 
+        # если номер фигуры равен 7, фигура в горизонтальном состоянии то вызывается функция draw_cube
         if num_fig == 7:
             if position:
                 if count == 1:
@@ -39,8 +40,35 @@ class Blocks:
                     color = settings.STRUCT_BLOCKS["7"]["color"]["color_init"]
                     self.cube.draw_cube(
                         num_fig,
-                        settings.STRUCT_BLOCKS["7"]["g"][0, 0][0],
-                        settings.STRUCT_BLOCKS["7"]["g"][0, 0][1],
+                        settings.STRUCT_BLOCKS["7"]["g"][0][0],
+                        settings.STRUCT_BLOCKS["7"]["g"][0][1],
+                    )
+
+                if count == 2:
+                    coords = settings.STRUCT_BLOCKS["7"]["g"][1]
+                    color = settings.STRUCT_BLOCKS["7"]["color"]["color_init"]
+                    self.cube.draw.cube(
+                        num_fig,
+                        settings.STRUCT_BLOCKS["7"]["g"][1][0],
+                        settings.STRUCT_BLOCKS["7"]["g"][1][1],
+                    )
+
+                if count == 3:
+                    coords = settings.STRUCT_BLOCKS["7"]["g"][2]
+                    color = settings.STRUCT_BLOCKS["7"]["color"]["color_init"]
+                    self.cube.draw_cube(
+                        num_fig,
+                        settings.STRUCT_BLOCKS["7"]["g"][2][0],
+                        settings.STRUCT_BLOCKS["7"]["g"][2][1],
+                    )
+
+                if count == 4:
+                    coords = settings.STRUCT_BLOCKS["7"]["g"][3]
+                    color = settings.STRUCT_BLOCKS["7"]["color"]["color_init"]
+                    self.cube.draw_cube(
+                        num_fig,
+                        settings.STRUCT_BLOCKS["7"]["g"][3][0],
+                        settings.STRUCT_BLOCKS["7"]["g"][3][1],
                     )
 
     # def block_7(self, initial_position_block, coord):

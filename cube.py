@@ -6,7 +6,10 @@ from blocks import Blocks
 
 class Cube:
     def __init__(self, screen):
+        self.screen = screen
         self.blocks = Blocks(screen, self)
+
+        self.border_width = 1
 
     def move_cube(self):
         # изменение координат блока
@@ -47,9 +50,9 @@ class Cube:
         #     color_light = (255, 255, 255)
         #     color_dark = (132, 132, 132)
 
-        color = settings.STRUCT_BLOCKS[num_fig]["color"]["color_init"]
-        color_light = settings.STRUCT_BLOCKS[num_fig]["color"]["color_light"]
-        color_dark = settings.STRUCT_BLOCKS[num_fig]["color"]["color_dark"]
+        color = settings.STRUCT_BLOCKS["7"]["color"]["color_init"]
+        color_light = settings.STRUCT_BLOCKS["7"]["color"]["color_light"]
+        color_dark = settings.STRUCT_BLOCKS["7"]["color"]["color_dark"]
 
         size_rect = 29
 
