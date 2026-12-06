@@ -1,23 +1,16 @@
 import pygame
 
 import settings
-from blocks import Blocks
+
+# from blocks import Blocks
 
 
 class Cube:
     def __init__(self, screen):
         self.screen = screen
-        self.blocks = Blocks(screen, self)
+        # self.blocks = Blocks(screen, self)
 
         self.border_width = 1
-
-    def move_cube(self):
-        # изменение координат блока
-        if (
-            settings.CURRENT_BLOCK["coord"][1]
-            < settings.Y_END_AREA - settings.H_CELL * 2
-        ):
-            settings.CURRENT_BLOCK["coord"][1] += settings.H_CELL
 
     def draw_cube(self, num_fig, x, y):
         # if square_color == "red":
@@ -50,9 +43,9 @@ class Cube:
         #     color_light = (255, 255, 255)
         #     color_dark = (132, 132, 132)
 
-        color = settings.STRUCT_BLOCKS["7"]["color"]["color_init"]
-        color_light = settings.STRUCT_BLOCKS["7"]["color"]["color_light"]
-        color_dark = settings.STRUCT_BLOCKS["7"]["color"]["color_dark"]
+        color = settings.STRUCT_BLOCKS[num_fig]["color"]["color_init"]
+        color_light = settings.STRUCT_BLOCKS[num_fig]["color"]["color_light"]
+        color_dark = settings.STRUCT_BLOCKS[num_fig]["color"]["color_dark"]
 
         size_rect = 29
 
@@ -87,8 +80,3 @@ class Cube:
         pygame.draw.line(
             self.screen, color_light, (x, y), (x + size_rect, y), self.border_width
         )
-
-    def draw_squares(self):
-        # отрисовка блока
-        if settings.GAME_ACTIVE:
-            self.blocks.draw_figurs()

@@ -40,10 +40,10 @@ COORDS_BLOCKS = {}
 STRUCT_BLOCKS = {
     "7": {
         "g": [
-            [170, Y_START_AREA],
-            [170 + W_CELL, Y_START_AREA],
-            [170 + W_CELL, Y_START_AREA + H_CELL],
-            [170 + W_CELL * 2, Y_START_AREA + H_CELL],
+            [0, 0],
+            [W_CELL, 0],
+            [W_CELL, H_CELL],
+            [W_CELL * 2, H_CELL],
         ],
         # "v":
         "color": {

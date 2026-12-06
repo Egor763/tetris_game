@@ -5,8 +5,10 @@ from screen import Screen
 from buttons import Buttons
 
 from game_events import GameEvents
-from cube import Cube
-from move_blocks import MoveBlocks
+
+# from cube import Cube
+# from move_blocks import MoveBlocks
+from blocks import Blocks
 
 
 class Events:
@@ -14,8 +16,9 @@ class Events:
         self.screen_class = Screen(screen)
         self.game_events = GameEvents(screen)
         self.buttons = Buttons(screen, "Завершить игру", "Играть", self.game_events)
-        self.cube = Cube(screen)
-        self.move_blocks = MoveBlocks(screen)
+        # self.cube = Cube(screen)
+        # self.move_blocks = MoveBlocks(screen)
+        self.blocks = Blocks(screen)
 
         # таймер
         self.USEREVENT = pygame.USEREVENT
@@ -85,14 +88,14 @@ class Events:
                 # elif event.key == pygame.K_DOWN:
                 #     pygame.time.set_timer(self.USEREVENT, self.delay_time)
 
-                # опускание блока вниз таймером USEREVENT
+            # опускание блока вниз таймером USEREVENT
             elif (
                 event.type == self.USEREVENT
                 and not bool(settings.KEY_BUTTON)
                 and settings.GAME_ACTIVE
             ):
-                self.cube.move_cube()
-                self.move_blocks.move_down_block()
+                self.blocks.move_block()
+                # self.move_blocks.move_down_block()
 
             elif event.type == pygame.MOUSEBUTTONDOWN:
                 # выход из игры при нажатии на кнопку "Завершить игру"
@@ -108,7 +111,7 @@ class Events:
             # если игра активна то отрисовывается сетка кнопка "Завершить игру" и блок
             self.screen_class.handle_grid()
             self.buttons.draw_active_button()
-            self.cube.draw_squares()
+            # self.cube.draw_squares()
 
         else:
             # если игра неактивна то отрисовывается кнопка "Играть"
