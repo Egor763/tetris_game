@@ -41,3 +41,5 @@ class Blocks:
             x = keys[0] + init_x
             y = keys[1] + init_y
             self.cube.draw_cube(num_fig, x, y)
+
+    # def move_black_block(self):

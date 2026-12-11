@@ -22,7 +22,7 @@ class Tetris:
 
     def run_game(self):
         while True:
-            self.screen_class.screen_game()
+            # self.screen_class.screen_game()
 
             # вызов функции всех событий
             self.events.set_events()

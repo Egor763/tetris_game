@@ -6,7 +6,8 @@ from buttons import Buttons
 
 from game_events import GameEvents
 
-# from cube import Cube
+from cube import Cube
+
 # from move_blocks import MoveBlocks
 from blocks import Blocks
 
@@ -16,7 +17,7 @@ class Events:
         self.screen_class = Screen(screen)
         self.game_events = GameEvents(screen)
         self.buttons = Buttons(screen, "Завершить игру", "Играть", self.game_events)
-        # self.cube = Cube(screen)
+        self.cube = Cube(screen)
         # self.move_blocks = MoveBlocks(screen)
         self.blocks = Blocks(screen)
 
@@ -95,7 +96,12 @@ class Events:
                 and settings.GAME_ACTIVE
             ):
                 self.blocks.move_block()
-                # self.move_blocks.move_down_block()
+                # self.screen_class.screen_game()
+                # self.cube.draw_cube(
+                #     settings.STRUCT_BLOCKS["7"],
+                #     settings.CURRENT_BLOCK["coord"][0],
+                #     settings.CURRENT_BLOCK["coord"][1],
+                # )
 
             elif event.type == pygame.MOUSEBUTTONDOWN:
                 # выход из игры при нажатии на кнопку "Завершить игру"
