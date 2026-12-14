@@ -24,13 +24,13 @@ class Blocks:
         # изменение координат блока
         num_fig = "7"
         position = "g"
-        if (
-            settings.CURRENT_BLOCK["coord"][1]
-            < settings.Y_END_AREA - settings.H_CELL * 2
-        ):
-            settings.CURRENT_BLOCK["coord"][1] += settings.H_CELL
+        if settings.CURRENT_BLOCK["coord"][1] < settings.Y_END_AREA - settings.H_CELL:
             init_x = settings.CURRENT_BLOCK["coord"][0]
             init_y = settings.CURRENT_BLOCK["coord"][1]
+            self.move_black_block(num_fig, position, init_x, init_y)
+            settings.CURRENT_BLOCK["coord"][1] += settings.H_CELL
+            # init_x = settings.CURRENT_BLOCK["coord"][0]
+            # init_y = settings.CURRENT_BLOCK["coord"][1]
             self.draw_figurs(init_x, init_y, num_fig, position)
 
     def draw_figurs(self, init_x, init_y, num_fig, position):
@@ -42,4 +42,19 @@ class Blocks:
             y = keys[1] + init_y
             self.cube.draw_cube(num_fig, x, y)
 
-    # def move_black_block(self):
+    def move_black_block(self, num_fig, position, init_x, init_y):
+        list_keys = settings.STRUCT_BLOCKS[num_fig][position]
+
+        for keys in list_keys:
+            x = keys[0] + init_x
+            y = keys[1] + init_y
+            pygame.draw.rect(
+                self.screen,
+                settings.BACKGROUND_COLOR,
+                (
+                    x,
+                    y - settings.H_CELL,
+                    settings.W_CELL,
+                    settings.H_CELL,
+                ),
+            )
