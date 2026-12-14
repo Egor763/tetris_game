@@ -24,37 +24,21 @@ class Blocks:
         # изменение координат блока
         num_fig = "7"
         position = "g"
+        is_black = True
         if settings.CURRENT_BLOCK["coord"][1] < settings.Y_END_AREA - settings.H_CELL:
-            init_x = settings.CURRENT_BLOCK["coord"][0]
-            init_y = settings.CURRENT_BLOCK["coord"][1]
-            self.move_black_block(num_fig, position, init_x, init_y)
-            settings.CURRENT_BLOCK["coord"][1] += settings.H_CELL
-            # init_x = settings.CURRENT_BLOCK["coord"][0]
-            # init_y = settings.CURRENT_BLOCK["coord"][1]
-            self.draw_figurs(init_x, init_y, num_fig, position)
+            x = settings.CURRENT_BLOCK["coord"][0]
+            y = settings.CURRENT_BLOCK["coord"][1]
+            self.draw_figurs(x, y, num_fig, position, is_black)
+            y = settings.CURRENT_BLOCK["coord"][1] = y + settings.H_CELL
+            self.draw_figurs(x, y, num_fig, position)
 
-    def draw_figurs(self, init_x, init_y, num_fig, position):
+    def draw_figurs(self, x, y, num_fig, position, k_black=False):
         # отрисовка сохраненных квадратов
         list_keys = settings.STRUCT_BLOCKS[num_fig][position]
 
-        for keys in list_keys:
-            x = keys[0] + init_x
-            y = keys[1] + init_y
-            self.cube.draw_cube(num_fig, x, y)
-
-    def move_black_block(self, num_fig, position, init_x, init_y):
-        list_keys = settings.STRUCT_BLOCKS[num_fig][position]
+        print(k_black)
 
         for keys in list_keys:
-            x = keys[0] + init_x
-            y = keys[1] + init_y
-            pygame.draw.rect(
-                self.screen,
-                settings.BACKGROUND_COLOR,
-                (
-                    x,
-                    y - settings.H_CELL,
-                    settings.W_CELL,
-                    settings.H_CELL,
-                ),
-            )
+            x_cube = keys[0] + x
+            y_cube = keys[1] + y
+            self.cube.draw_cube(num_fig, x_cube, y_cube, k_black)

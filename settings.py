@@ -52,7 +52,97 @@ STRUCT_BLOCKS = {
             "color_light": (125, 255, 125),
             "color_dark": (0, 92, 0),
         },
-    }
+    },
+    "1": {
+        "g": [
+            [0, 0],
+            [W_CELL, 0],
+            [W_CELL, H_CELL],
+            [W_CELL * 2, H_CELL],
+        ],
+        # "v":
+        "color": {
+            "color": "red",
+            "color": (255, 0, 0),
+            "color_light": (151, 151, 255),
+            "color_dark": (0, 0, 130),
+        },
+    },
+    "2": {
+        "g": [
+            [0, 0],
+            [W_CELL, 0],
+            [W_CELL, H_CELL],
+            [W_CELL * 2, H_CELL],
+        ],
+        # "v":
+        "color": {
+            "color": "purple",
+            "color_init": (139, 0, 255),
+            "color_light": (255, 0, 255),
+            "color_dark": (95, 0, 95),
+        },
+    },
+    "3": {
+        "g": [
+            [0, 0],
+            [W_CELL, 0],
+            [W_CELL, H_CELL],
+            [W_CELL * 2, H_CELL],
+        ],
+        # "v":
+        "color": {
+            "color": "dark_blue",
+            "color_init": (0, 0, 255),
+            "color_light": (255, 142, 142),
+            "color_dark": (119, 0, 0),
+        },
+    },
+    "4": {
+        "g": [
+            [0, 0],
+            [W_CELL, 0],
+            [W_CELL, H_CELL],
+            [W_CELL * 2, H_CELL],
+        ],
+        # "v":
+        "color": {
+            "color": "yellow",
+            "color_init": (255, 255, 0),
+            "color_light": (255, 237, 157),
+            "color_dark": (110, 96, 32),
+        },
+    },
+    "5": {
+        "g": [
+            [0, 0],
+            [W_CELL, 0],
+            [W_CELL, H_CELL],
+            [W_CELL * 2, H_CELL],
+        ],
+        # "v":
+        "color": {
+            "color": "blue",
+            "color_init": (53, 153, 252),
+            "color_light": (169, 212, 255),
+            "color_dark": (59, 86, 113),
+        },
+    },
+    "6": {
+        "g": [
+            [0, 0],
+            [W_CELL, 0],
+            [W_CELL, H_CELL],
+            [W_CELL * 2, H_CELL],
+        ],
+        # "v":
+        "color": {
+            "color": "gray",
+            "color_init": (164, 171, 187),
+            "color_light": (255, 255, 255),
+            "color_dark": (132, 132, 132),
+        },
+    },
 }
 
 # номер блока

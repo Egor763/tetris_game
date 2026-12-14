@@ -2,50 +2,31 @@ import pygame
 
 import settings
 
-# from blocks import Blocks
-
 
 class Cube:
     def __init__(self, screen):
         self.screen = screen
-        # self.blocks = Blocks(screen, self)
 
         self.border_width = 1
 
-    def draw_cube(self, num_fig, x, y):
-        # if square_color == "red":
-        #     color = (255, 0, 0)
-        #     color_light = (151, 151, 255)
-        #     color_dark = (0, 0, 130)
+    def draw_cube(self, num_fig, x, y, k_black=False):
+        color_light = (
+            settings.BACKGROUND_COLOR
+            if k_black
+            else settings.STRUCT_BLOCKS[num_fig]["color"]["color_light"]
+        )
 
-        # elif square_color == "purple":
-        #     color = (139, 0, 255)
-        #     color_light = (255, 0, 255)
-        #     color_dark = (95, 0, 95)
+        color_dark = (
+            settings.BACKGROUND_COLOR
+            if k_black
+            else settings.STRUCT_BLOCKS[num_fig]["color"]["color_dark"]
+        )
 
-        # elif square_color == "dark_blue":
-        #     color = (0, 0, 255)
-        #     color_light = (255, 142, 142)
-        #     color_dark = (119, 0, 0)
-
-        # elif square_color == "yellow":
-        #     color = (255, 255, 0)
-        #     color_light = (255, 237, 157)
-        #     color_dark = (110, 96, 32)
-
-        # elif square_color == "blue":
-        #     color = (53, 153, 252)
-        #     color_light = (169, 212, 255)
-        #     color_dark = (59, 86, 113)
-
-        # elif square_color == "gray":
-        #     color = (164, 171, 187)
-        #     color_light = (255, 255, 255)
-        #     color_dark = (132, 132, 132)
-
-        color = settings.STRUCT_BLOCKS[num_fig]["color"]["color_init"]
-        color_light = settings.STRUCT_BLOCKS[num_fig]["color"]["color_light"]
-        color_dark = settings.STRUCT_BLOCKS[num_fig]["color"]["color_dark"]
+        color = (
+            settings.BACKGROUND_COLOR
+            if k_black
+            else settings.STRUCT_BLOCKS[num_fig]["color"]["color_init"]
+        )
 
         size_rect = 29
 
