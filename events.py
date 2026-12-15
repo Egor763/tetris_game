@@ -6,8 +6,6 @@ from buttons import Buttons
 
 from game_events import GameEvents
 
-from cube import Cube
-
 # from move_blocks import MoveBlocks
 from blocks import Blocks
 
@@ -17,9 +15,10 @@ class Events:
         self.screen_class = Screen(screen)
         self.game_events = GameEvents(screen)
         self.buttons = Buttons(screen, "Завершить игру", "Играть", self.game_events)
-        self.cube = Cube(screen)
         # self.move_blocks = MoveBlocks(screen)
         self.blocks = Blocks(screen)
+        self.num_fig = "7"
+        self.position = "g"
 
         # таймер
         self.USEREVENT = pygame.USEREVENT
@@ -51,17 +50,15 @@ class Events:
 
                 # перемещение блока влево при нажатии на стрелку влево
                 if event.key == pygame.K_LEFT:
-                    self.game_events.move_left_by_arrow()
-                    pygame.time.set_timer(self.USEREVENT, 0)
+                    self.game_events.move_left(self.USEREVENT)
 
                 # перемещние блока вправо при нажатии на стрелку вправо
                 elif event.key == pygame.K_RIGHT:
-                    self.game_events.move_right_by_arrow()
-                    pygame.time.set_timer(self.USEREVENT, 0)
+                    self.game_events.move_right(self.USEREVENT)
 
                 # поворот блока при нажатии на пробел
                 elif event.key == pygame.K_SPACE:
-                    self.game_events.return_block()
+                    self.game_events.rotate_block()
 
                 # падение блока вниз при нажатии на стрелку вниз
                 elif event.key == pygame.K_DOWN:
@@ -95,7 +92,7 @@ class Events:
                 and not bool(settings.KEY_BUTTON)
                 and settings.GAME_ACTIVE
             ):
-                self.blocks.move_block()
+                self.blocks.move_down_block(self.num_fig, self.position)
                 # self.screen_class.screen_game()
                 # self.cube.draw_cube(
                 #     settings.STRUCT_BLOCKS["7"],

@@ -1,11 +1,16 @@
 import pygame
 import settings
 from screen import Screen
+from blocks import Blocks
 
 
 class GameEvents:
     def __init__(self, screen):
         self.screen_class = Screen(screen)
+        self.blocks = Blocks(screen)
+
+        self.num_fig = "7"
+        self.position = "g"
 
     def exit_game(self):
         # функция выхода из игры
@@ -19,23 +24,7 @@ class GameEvents:
         settings.GAME_ACTIVE = True
         self.screen_class.handle_grid()
 
-    def move_left_by_arrow(self):
-        # функция перемещения блока влево (вызывается при нажатии на стрелку влево)
-        if settings.CURRENT_BLOCK["coord"][0] > settings.X_START_AREA:
-            settings.CURRENT_BLOCK["coord"][0] -= settings.W_CELL
-            settings.KEY_BUTTON = "left"
-
-    def move_right_by_arrow(self):
-        # функция перемещения блока вправо (вызывается при нажатии на стрелку вправо)
-        if (
-            settings.CURRENT_BLOCK["coord"][0]
-            < settings.X_END_AREA
-            - settings.W_CELL * settings.CURRENT_BLOCK["cells_block"][2]
-        ):
-            settings.CURRENT_BLOCK["coord"][0] += settings.W_CELL
-            settings.KEY_BUTTON = "right"
-
-    def return_block(self):
+    def rotate_block(self):
         # функция поворота блока (вызывается при нажатии на пробел (также не будет поворачиваться когда находится у границ игрового поля))
         if (
             settings.CURRENT_BLOCK["coord"][0]
@@ -60,3 +49,11 @@ class GameEvents:
             settings.Y_END_AREA
             - settings.W_CELL * settings.CURRENT_BLOCK["cells_block"][2]
         )
+
+    def move_left(self, timer):
+        self.blocks.move_aside_blocks(self.num_fig, self.position, "left")
+        pygame.time.set_timer(timer, 0)
+
+    def move_right(self, timer):
+        self.blocks.move_aside_blocks(self.num_fig, self.position, "right")
+        pygame.time.set_timer(timer, 0)
