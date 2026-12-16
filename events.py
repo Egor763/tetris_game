@@ -50,10 +50,12 @@ class Events:
 
                 # перемещение блока влево при нажатии на стрелку влево
                 if event.key == pygame.K_LEFT:
+                    # новая функция в game_events (движение влево)
                     self.game_events.move_left(self.USEREVENT)
 
                 # перемещние блока вправо при нажатии на стрелку вправо
                 elif event.key == pygame.K_RIGHT:
+                    # новая функция в game_events (двиежение вправо)
                     self.game_events.move_right(self.USEREVENT)
 
                 # поворот блока при нажатии на пробел
@@ -62,7 +64,7 @@ class Events:
 
                 # падение блока вниз при нажатии на стрелку вниз
                 elif event.key == pygame.K_DOWN:
-                    self.game_events.lowering_block_by_arrow()
+                    self.blocks.throw_down_block(self.num_fig, self.position)
 
                 # пауза при нажатии на l
                 elif event.key == pygame.K_l:

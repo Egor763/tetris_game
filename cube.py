@@ -10,6 +10,7 @@ class Cube:
         self.border_width = 1
 
     def draw_cube(self, num_fig, x, y, k_black=False):
+        # ? присваеваем значение цветам
         color_light = (
             settings.BACKGROUND_COLOR
             if k_black
