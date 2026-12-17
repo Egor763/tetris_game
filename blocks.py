@@ -1,6 +1,7 @@
 # import pygame
 
 import settings
+from utils import lib
 from screen import Screen
 from cube import Cube
 
@@ -20,30 +21,56 @@ class Blocks:
         self.gray = (128, 128, 128)
         self.green = (0, 128, 0)
         self.is_black = True
+        self.num_fig = "7"
+        self.position = "g"
 
-    def move_down_block(self, num_fig, position):
-        list_cubs = settings.STRUCT_BLOCKS[num_fig][position]
-        k_y_last_cube = list_cubs[len(list_cubs) - 1][1]
-        y_figure = settings.CURRENT_BLOCK["coord"][1]
-        y_end_cube = y_figure + k_y_last_cube
+    def throw_down_block(self):
+        x = lib.get_current_coords()[0]
+        y = lib.get_current_coords()[1]
+        self.get_coord_figure_down()
+
+        settings.CURRENT_BLOCK["coord"][1] = settings.Y_START_AREA - settings.H_CELL
+
+        self.draw_figurs(x, y, self.is_black)
+
+        self.draw_figurs(x, self.y_figure_up)
+
+    def move_down_block(self):
+        self.get_coord_figure_down()
 
         # изменение координат блока
-        if y_end_cube < settings.Y_END_AREA:
+        if self.y_figure_down < settings.Y_END_AREA:
             # начальные координаты по x
-            x = settings.CURRENT_BLOCK["coord"][0]
-            # начальные координаты по y
-            y = settings.CURRENT_BLOCK["coord"][1]
-            print(y)
+            x = lib.get_current_coords()[0]
+            y = lib.get_current_coords()[1]
             # отрисовка черного блока
-            self.draw_figurs(x, y, num_fig, position, self.is_black)
+            self.draw_figurs(x, y, self.is_black)
             # изменение координат
             y = settings.CURRENT_BLOCK["coord"][1] = y + settings.H_CELL
             # отрисовка цветного блока
-            self.draw_figurs(x, y, num_fig, position)
+            self.draw_figurs(x, y)
 
-    def move_aside_blocks(self, num_fig, position, side):
+    # ? получение координат фигуры внизу по y
+    # - self.num_fig - номер фигуры
+    # - self.position - положение фигуры (вертикальная/горизонтальная)
+    # - self.y_figure_down - возвращаем координаты по y фигуры внизу
+    def get_coord_figure_down(self):
+        # x = lib.get_current_coords()[0]
+        y = lib.get_current_coords()[1]
+        # list_cubs (список коэффицентов текущей фигуры)
+        list_cubs = settings.STRUCT_BLOCKS[self.num_fig][self.position]
+        # коэффициент последнего кубика по y
+        k_y_last_cube = list_cubs[len(list_cubs) - 1][1]
+        # y_end_cube (координаты по y последнего кубика)
+        y_end_cube = y + k_y_last_cube
+        # h_figure (высота фигуры) используем для расчета координат
+        h_figure = y_end_cube - y + settings.H_CELL
+        self.y_figure_up = settings.Y_END_AREA - h_figure
+        self.y_figure_down = y + h_figure
+
+    def move_aside_blocks(self, side):
         # список кубиков
-        list_cubs = settings.STRUCT_BLOCKS[num_fig][position]
+        list_cubs = settings.STRUCT_BLOCKS[self.num_fig][self.position]
         # коэффицент последнего кубика
         k_x_last_cube = list_cubs[len(list_cubs) - 1][0]
         # новые координаты фигуры по x
@@ -58,34 +85,19 @@ class Blocks:
         # срабатывает если координаты больше или равны началу игровой области и также когда меньше конца игровой области
         if x_figure >= settings.X_START_AREA and x_end_cube < settings.X_END_AREA:
             # x присваевается значение начальных координат и у тоже
-            x = settings.CURRENT_BLOCK["coord"][0]
-            y = settings.CURRENT_BLOCK["coord"][1]
+            x = lib.get_current_coords()[0]
+            y = lib.get_current_coords()[1]
 
             # вызов функции отрисовки фигур (черной)
-            self.draw_figurs(x, y, num_fig, position, self.is_black)
+            self.draw_figurs(x, y, self.is_black)
             # присваеваем значение координатам новых координат
             settings.CURRENT_BLOCK["coord"][0] = x_figure
             # вызов функции отрисовки фигур (цветной)
-            self.draw_figurs(x_figure, y, num_fig, position)
+            self.draw_figurs(x_figure, y)
 
-    def throw_down_block(self, num_fig, position):
-        x = settings.CURRENT_BLOCK["coord"][0]
-        y = settings.CURRENT_BLOCK["coord"][1]
-        list_cubs = settings.STRUCT_BLOCKS[num_fig][position]
-        k_y_last_cube = list_cubs[len(list_cubs) - 1][1]
-        y_end_cube = y + k_y_last_cube
-        h_figure = y_end_cube - y + settings.H_CELL
-        y_figure_down = settings.Y_END_AREA - h_figure
-
-        settings.CURRENT_BLOCK["coord"][1] = settings.Y_START_AREA
-
-        self.draw_figurs(x, y, num_fig, position, self.is_black)
-
-        self.draw_figurs(x, y_figure_down, num_fig, position)
-
-    def draw_figurs(self, x, y, num_fig, position, k_black=False):
+    def draw_figurs(self, x, y, k_black=False):
         # отрисовка сохраненных квадратов
-        list_keys = settings.STRUCT_BLOCKS[num_fig][position]
+        list_keys = settings.STRUCT_BLOCKS[self.num_fig][self.position]
 
         # перебор координат в списке
         for keys in list_keys:
@@ -93,4 +105,4 @@ class Blocks:
             x_cube = keys[0] + x
             y_cube = keys[1] + y
             # вызров функции отрисовки кубика
-            self.cube.draw_cube(num_fig, x_cube, y_cube, k_black)
+            self.cube.draw_cube(self.num_fig, x_cube, y_cube, k_black)

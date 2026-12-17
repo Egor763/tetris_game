@@ -25,7 +25,7 @@ GAME_ACTIVE = True
 CURRENT_BLOCK = {
     "num": 7,
     "position": True,
-    "coord": [170, 10],
+    "coord": [170, -20],
     "cells_block": (0, 0),
     "count_block_screen": 0,
 }

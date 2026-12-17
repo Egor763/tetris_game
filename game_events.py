@@ -42,22 +42,14 @@ class GameEvents:
             else:
                 settings.CURRENT_BLOCK["position"] = True
 
-    # def lowering_block_by_arrow(self):
-    #     # TODO чтобы примыкало к границам экрана
-    #     # функция падения блока вниз при нажатии на стрелку вниз
-    #     settings.CURRENT_BLOCK["coord"][1] = (
-    #         settings.Y_END_AREA
-    #         - settings.W_CELL * settings.CURRENT_BLOCK["cells_block"][2]
-    #     )
-
     def move_left(self, timer):
         # вызов функции движения блока с ключом left
-        self.blocks.move_aside_blocks(self.num_fig, self.position, "left")
+        self.blocks.move_aside_blocks("left")
         # обнуление таймера
         pygame.time.set_timer(timer, 0)
 
     def move_right(self, timer):
         # вызов функции движения блока с ключом right
-        self.blocks.move_aside_blocks(self.num_fig, self.position, "right")
+        self.blocks.move_aside_blocks("right")
         # обнуление таймера
         pygame.time.set_timer(timer, 0)

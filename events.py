@@ -6,7 +6,6 @@ from buttons import Buttons
 
 from game_events import GameEvents
 
-# from move_blocks import MoveBlocks
 from blocks import Blocks
 
 
@@ -15,7 +14,6 @@ class Events:
         self.screen_class = Screen(screen)
         self.game_events = GameEvents(screen)
         self.buttons = Buttons(screen, "Завершить игру", "Играть", self.game_events)
-        # self.move_blocks = MoveBlocks(screen)
         self.blocks = Blocks(screen)
         self.num_fig = "7"
         self.position = "g"
@@ -64,7 +62,7 @@ class Events:
 
                 # падение блока вниз при нажатии на стрелку вниз
                 elif event.key == pygame.K_DOWN:
-                    self.blocks.throw_down_block(self.num_fig, self.position)
+                    self.blocks.throw_down_block()
 
                 # пауза при нажатии на l
                 elif event.key == pygame.K_l:
@@ -85,22 +83,13 @@ class Events:
                     settings.KEY_BUTTON = ""
                     pygame.time.set_timer(self.USEREVENT, self.delay_time)
 
-                # elif event.key == pygame.K_DOWN:
-                #     pygame.time.set_timer(self.USEREVENT, self.delay_time)
-
             # опускание блока вниз таймером USEREVENT
             elif (
                 event.type == self.USEREVENT
                 and not bool(settings.KEY_BUTTON)
                 and settings.GAME_ACTIVE
             ):
-                self.blocks.move_down_block(self.num_fig, self.position)
-                # self.screen_class.screen_game()
-                # self.cube.draw_cube(
-                #     settings.STRUCT_BLOCKS["7"],
-                #     settings.CURRENT_BLOCK["coord"][0],
-                #     settings.CURRENT_BLOCK["coord"][1],
-                # )
+                self.blocks.move_down_block()
 
             elif event.type == pygame.MOUSEBUTTONDOWN:
                 # выход из игры при нажатии на кнопку "Завершить игру"
@@ -116,7 +105,6 @@ class Events:
             # если игра активна то отрисовывается сетка кнопка "Завершить игру" и блок
             self.screen_class.handle_grid()
             self.buttons.draw_active_button()
-            # self.cube.draw_squares()
 
         else:
             # если игра неактивна то отрисовывается кнопка "Играть"
