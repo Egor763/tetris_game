@@ -22,7 +22,7 @@ class Blocks:
         self.green = (0, 128, 0)
         self.is_black = True
         self.num_fig = "7"
-        self.position = "g"
+        self.position = "r"
 
     def throw_down_block(self):
         x = lib.get_current_coords()[0]
@@ -95,6 +95,51 @@ class Blocks:
             # вызов функции отрисовки фигур (цветной)
             self.draw_figurs(x_figure, y)
 
+    def rotate_block(self):
+        pos_block = settings.CURRENT_BLOCK["position"]
+        # x = lib.get_current_coords()[0]
+        # y = lib.get_current_coords()[1]
+
+        if pos_block == "r":
+            pos_block = "b"
+
+        elif pos_block == "b":
+            pos_block = "l"
+
+        elif pos_block == "l":
+            pos_block = "t"
+
+        elif pos_block == "t":
+            pos_block = "r"
+
+        settings.CURRENT_BLOCK["position"] = pos_block
+
+        print(pos_block)
+
+        # if pos_block["r"]:
+        #     print("r")
+        #     # self.draw_figurs(x, y, self.is_black)
+        #     pos_block["r"] = pos_block["b"]
+        #     # self.draw_figurs(x, y)
+
+        # elif pos_block["b"]:
+        #     print("b")
+        #     self.draw_figurs(x, y, self.is_black)
+        #     pos_block["b"] = pos_block["l"]
+        #     self.draw_figurs(x, y)
+
+        # elif pos_block["l"]:
+        #     print("l")
+        #     self.draw_figurs(x, y, self.k_black)
+        #     pos_block["l"] = pos_block["t"]
+        #     self.draw_figurs(x, y)
+
+        # elif pos_block["t"]:
+        #     print("t")
+        #     self.draw_figurs(x, y, self.k_black)
+        #     pos_block["t"] = pos_block["r"]
+        #     self.draw_figurs(x, y)
+
     def draw_figurs(self, x, y, k_black=False):
         # отрисовка сохраненных квадратов
         list_keys = settings.STRUCT_BLOCKS[self.num_fig][self.position]
@@ -104,5 +149,5 @@ class Blocks:
             # передвижение координат по x и по y
             x_cube = keys[0] + x
             y_cube = keys[1] + y
-            # вызров функции отрисовки кубика
+            # вызов функции отрисовки кубика
             self.cube.draw_cube(self.num_fig, x_cube, y_cube, k_black)

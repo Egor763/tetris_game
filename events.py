@@ -16,7 +16,7 @@ class Events:
         self.buttons = Buttons(screen, "Завершить игру", "Играть", self.game_events)
         self.blocks = Blocks(screen)
         self.num_fig = "7"
-        self.position = "g"
+        self.position = "r"
 
         # таймер
         self.USEREVENT = pygame.USEREVENT
@@ -58,7 +58,7 @@ class Events:
 
                 # поворот блока при нажатии на пробел
                 elif event.key == pygame.K_SPACE:
-                    self.game_events.rotate_block()
+                    self.blocks.rotate_block()
 
                 # падение блока вниз при нажатии на стрелку вниз
                 elif event.key == pygame.K_DOWN:

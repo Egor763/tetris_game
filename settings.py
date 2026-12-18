@@ -24,7 +24,7 @@ GAME_ACTIVE = True
 # словарь данных о блоках
 CURRENT_BLOCK = {
     "num": 7,
-    "position": True,
+    "position": "r",
     "coord": [170, -20],
     "cells_block": (0, 0),
     "count_block_screen": 0,
@@ -36,7 +36,11 @@ KEY_BUTTON = ""
 # словарь в котором указаны цвет блока и его координаты
 COORDS_BLOCKS = {}
 
-# новый словарь с номером фигуры положением координатами кубиков и цветами
+# * новый словарь с номером фигуры положением координатами кубиков и цветами
+# t - 0 (или 360)
+# r - 90
+# b - 180
+# l - 270
 STRUCT_BLOCKS = {
     "1": {
         "g": [
@@ -45,7 +49,12 @@ STRUCT_BLOCKS = {
             [0, H_CELL * 2],
             [0, H_CELL * 3],
         ],
-        # "v":
+        "v": [
+            [0, 0],
+            [W_CELL, 0],
+            [W_CELL * 2, 0],
+            [W_CELL * 3, 0],
+        ],
         "color": {
             "color": "red",
             "color_init": (255, 0, 0),
@@ -60,7 +69,12 @@ STRUCT_BLOCKS = {
             [W_CELL, H_CELL * 2],
             [0, H_CELL * 2],
         ],
-        # "v":
+        "v": [
+            [0, 0],
+            [W_CELL, 0],
+            [W_CELL * 2, 0],
+            [W_CELL * 2, H_CELL],
+        ],
         "color": {
             "color": "purple",
             "color_init": (139, 0, 255),
@@ -75,7 +89,12 @@ STRUCT_BLOCKS = {
             [W_CELL, 0],
             [W_CELL * 2, 0],
         ],
-        # "v":
+        "v": [
+            [0, 0],
+            [0, H_CELL],
+            [W_CELL, H_CELL],
+            [W_CELL, H_CELL * 2],
+        ],
         "color": {
             "color": "dark_blue",
             "color_init": (0, 0, 255),
@@ -90,7 +109,12 @@ STRUCT_BLOCKS = {
             [0, H_CELL * 2],
             [W_CELL, H_CELL * 2],
         ],
-        # "v":
+        "v": [
+            [0, H_CELL],
+            [W_CELL, H_CELL],
+            [W_CELL * 2, H_CELL],
+            [W_CELL * 2, 0],
+        ],
         "color": {
             "color": "yellow",
             "color_init": (255, 255, 0),
@@ -105,7 +129,12 @@ STRUCT_BLOCKS = {
             [0, H_CELL],
             [W_CELL, H_CELL],
         ],
-        # "v":
+        # "v": [
+        #     [0, 0],
+        #     [W_CELL, 0],
+        #     [0, H_CELL],
+        #     [W_CELL, H_CELL],
+        # ],
         "color": {
             "color": "blue",
             "color_init": (53, 153, 252),
@@ -120,7 +149,12 @@ STRUCT_BLOCKS = {
             [W_CELL * 2, H_CELL],
             [W_CELL, 0],
         ],
-        # "v":
+        "v": [
+            [W_CELL, 0],
+            [W_CELL, H_CELL],
+            [W_CELL, H_CELL * 2],
+            [0, H_CELL],
+        ],
         "color": {
             "color": "gray",
             "color_init": (164, 171, 187),
@@ -129,13 +163,30 @@ STRUCT_BLOCKS = {
         },
     },
     "7": {
-        "g": [
+        "r": [
             [0, 0],
             [W_CELL, 0],
             [W_CELL, H_CELL],
             [W_CELL * 2, H_CELL],
         ],
-        # "v":
+        "b": [
+            [0, 0],
+            [0, H_CELL],
+            [W_CELL, H_CELL],
+            [W_CELL, H_CELL * 2],
+        ],
+        "l": [
+            [0, H_CELL],
+            [W_CELL, H_CELL],
+            [W_CELL, 0],
+            [W_CELL * 2, 0],
+        ],
+        "t": [
+            [W_CELL, 0],
+            [W_CELL, H_CELL],
+            [0, H_CELL],
+            [0, H_CELL * 2],
+        ],
         "color": {
             "color": "green",
             "color_init": (0, 128, 0),
