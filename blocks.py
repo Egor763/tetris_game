@@ -31,9 +31,9 @@ class Blocks:
 
         settings.CURRENT_BLOCK["coord"][1] = settings.Y_START_AREA - settings.H_CELL
 
-        self.draw_figurs(x, y, self.is_black)
+        self.draw_figurs(x, y, settings.CURRENT_BLOCK["position"], self.is_black)
 
-        self.draw_figurs(x, self.y_figure_up)
+        self.draw_figurs(x, self.y_figure_up, settings.CURRENT_BLOCK["position"])
 
     def move_down_block(self):
         self.get_coord_figure_down()
@@ -44,11 +44,11 @@ class Blocks:
             x = lib.get_current_coords()[0]
             y = lib.get_current_coords()[1]
             # отрисовка черного блока
-            self.draw_figurs(x, y, self.is_black)
+            self.draw_figurs(x, y, settings.CURRENT_BLOCK["position"], self.is_black)
             # изменение координат
             y = settings.CURRENT_BLOCK["coord"][1] = y + settings.H_CELL
             # отрисовка цветного блока
-            self.draw_figurs(x, y)
+            self.draw_figurs(x, y, settings.CURRENT_BLOCK["position"])
 
     # ? получение координат фигуры внизу по y
     # - self.num_fig - номер фигуры
@@ -89,11 +89,11 @@ class Blocks:
             y = lib.get_current_coords()[1]
 
             # вызов функции отрисовки фигур (черной)
-            self.draw_figurs(x, y, self.is_black)
+            self.draw_figurs(x, y, settings.CURRENT_BLOCK["position"], self.is_black)
             # присваеваем значение координатам новых координат
             settings.CURRENT_BLOCK["coord"][0] = x_figure
             # вызов функции отрисовки фигур (цветной)
-            self.draw_figurs(x_figure, y)
+            self.draw_figurs(x_figure, y, settings.CURRENT_BLOCK["position"])
 
     def rotate_block(self):
         pos_block = settings.CURRENT_BLOCK["position"]
@@ -113,6 +113,12 @@ class Blocks:
             pos_block = "r"
 
         settings.CURRENT_BLOCK["position"] = pos_block
+
+        self.draw_figurs(
+            settings.CURRENT_BLOCK["coord"][0],
+            settings.CURRENT_BLOCK["coord"][1],
+            pos_block,
+        )
 
         print(pos_block)
 
@@ -140,7 +146,7 @@ class Blocks:
         #     pos_block["t"] = pos_block["r"]
         #     self.draw_figurs(x, y)
 
-    def draw_figurs(self, x, y, k_black=False):
+    def draw_figurs(self, x, y, pos_block, k_black=False):
         # отрисовка сохраненных квадратов
         list_keys = settings.STRUCT_BLOCKS[self.num_fig][self.position]
 

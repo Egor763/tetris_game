@@ -175,18 +175,18 @@ STRUCT_BLOCKS = {
             [W_CELL, H_CELL],
             [W_CELL, H_CELL * 2],
         ],
-        "l": [
-            [0, H_CELL],
-            [W_CELL, H_CELL],
-            [W_CELL, 0],
-            [W_CELL * 2, 0],
-        ],
-        "t": [
-            [W_CELL, 0],
-            [W_CELL, H_CELL],
-            [0, H_CELL],
-            [0, H_CELL * 2],
-        ],
+        # "l": [
+        #     [0, H_CELL],
+        #     [W_CELL, H_CELL],
+        #     [W_CELL, 0],
+        #     [W_CELL * 2, 0],
+        # ],
+        # "t": [
+        #     [W_CELL, 0],
+        #     [W_CELL, H_CELL],
+        #     [0, H_CELL],
+        #     [0, H_CELL * 2],
+        # ],
         "color": {
             "color": "green",
             "color_init": (0, 128, 0),
