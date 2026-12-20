@@ -24,15 +24,21 @@ class Blocks:
         self.num_fig = "7"
         self.position = "r"
 
+    # с помощью этой функции бросаю блок вниз
     def throw_down_block(self):
+        # получаю координаты
         x = lib.get_current_coords()[0]
         y = lib.get_current_coords()[1]
+        # вызываю функцию для получения координат фигуры внизу
         self.get_coord_figure_down()
 
+        # роняю фигуру
         settings.CURRENT_BLOCK["coord"][1] = settings.Y_START_AREA - settings.H_CELL
 
+        # отрсовываю черную фигуру
         self.draw_figurs(x, y, settings.CURRENT_BLOCK["position"], self.is_black)
 
+        # отрисовываю цветную фигуру
         self.draw_figurs(x, self.y_figure_up, settings.CURRENT_BLOCK["position"])
 
     def move_down_block(self):
@@ -71,7 +77,9 @@ class Blocks:
     def move_aside_blocks(self, side):
         # список кубиков
         list_cubs = settings.STRUCT_BLOCKS[self.num_fig][self.position]
-        # коэффицент последнего кубика
+
+        y = lib.get_current_coords()[1]
+
         k_x_last_cube = list_cubs[len(list_cubs) - 1][0]
         # новые координаты фигуры по x
         x_figure = (
@@ -82,11 +90,19 @@ class Blocks:
         # координаты последнего кубика
         x_end_cube = x_figure + k_x_last_cube
 
+        k_y_last_cube = list_cubs[len(list_cubs) - 1][1]
+        y_end_cube = y + k_y_last_cube
+
         # срабатывает если координаты больше или равны началу игровой области и также когда меньше конца игровой области
-        if x_figure >= settings.X_START_AREA and x_end_cube < settings.X_END_AREA:
+        if (
+            x_figure >= settings.X_START_AREA
+            and x_end_cube < settings.X_END_AREA
+            and y_end_cube < settings.Y_END_AREA - settings.H_CELL
+        ):
+            print(settings.CURRENT_BLOCK["coord"][0])
             # x присваевается значение начальных координат и у тоже
             x = lib.get_current_coords()[0]
-            y = lib.get_current_coords()[1]
+            # y = lib.get_current_coords()[1]
 
             # вызов функции отрисовки фигур (черной)
             self.draw_figurs(x, y, settings.CURRENT_BLOCK["position"], self.is_black)
@@ -95,11 +111,17 @@ class Blocks:
             # вызов функции отрисовки фигур (цветной)
             self.draw_figurs(x_figure, y, settings.CURRENT_BLOCK["position"])
 
+        else:
+            print("l")
+
+    # фнукция поворота фигуры
     def rotate_block(self):
+        # получаю позицию блока
         pos_block = settings.CURRENT_BLOCK["position"]
         # x = lib.get_current_coords()[0]
         # y = lib.get_current_coords()[1]
 
+        # условия поворота блока
         if pos_block == "r":
             pos_block = "b"
 
@@ -112,8 +134,11 @@ class Blocks:
         elif pos_block == "t":
             pos_block = "r"
 
+        # присваиваю значение координат переменной которая меняется (новый ключ)
         settings.CURRENT_BLOCK["position"] = pos_block
 
+        # TODO доделать отрисовку фигуры
+        # функция отрисовки фигуры
         self.draw_figurs(
             settings.CURRENT_BLOCK["coord"][0],
             settings.CURRENT_BLOCK["coord"][1],
