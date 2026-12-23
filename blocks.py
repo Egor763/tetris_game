@@ -102,7 +102,6 @@ class Blocks:
             print(settings.CURRENT_BLOCK["coord"][0])
             # x присваевается значение начальных координат и у тоже
             x = lib.get_current_coords()[0]
-            # y = lib.get_current_coords()[1]
 
             # вызов функции отрисовки фигур (черной)
             self.draw_figurs(x, y, settings.CURRENT_BLOCK["position"], self.is_black)
@@ -110,9 +109,6 @@ class Blocks:
             settings.CURRENT_BLOCK["coord"][0] = x_figure
             # вызов функции отрисовки фигур (цветной)
             self.draw_figurs(x_figure, y, settings.CURRENT_BLOCK["position"])
-
-        else:
-            print("l")
 
     # фнукция поворота фигуры
     def rotate_block(self):
@@ -146,30 +142,6 @@ class Blocks:
         )
 
         print(pos_block)
-
-        # if pos_block["r"]:
-        #     print("r")
-        #     # self.draw_figurs(x, y, self.is_black)
-        #     pos_block["r"] = pos_block["b"]
-        #     # self.draw_figurs(x, y)
-
-        # elif pos_block["b"]:
-        #     print("b")
-        #     self.draw_figurs(x, y, self.is_black)
-        #     pos_block["b"] = pos_block["l"]
-        #     self.draw_figurs(x, y)
-
-        # elif pos_block["l"]:
-        #     print("l")
-        #     self.draw_figurs(x, y, self.k_black)
-        #     pos_block["l"] = pos_block["t"]
-        #     self.draw_figurs(x, y)
-
-        # elif pos_block["t"]:
-        #     print("t")
-        #     self.draw_figurs(x, y, self.k_black)
-        #     pos_block["t"] = pos_block["r"]
-        #     self.draw_figurs(x, y)
 
     def draw_figurs(self, x, y, pos_block, k_black=False):
         # отрисовка сохраненных квадратов

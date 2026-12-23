@@ -201,3 +201,7 @@ NUM_BLOCK = random.randrange(1, 8)
 
 # словарь сохраненных фигур
 FIGURS = {}
+SCORE = 0
+LEVEL = 0
+BLOCKS = 0
+HIGH_SCORE = 0

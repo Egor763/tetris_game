@@ -11,6 +11,7 @@ class Screen:
         self.vert_line_x_right = settings.X_END_AREA + 2.75
         self.font = pygame.font.SysFont("Arial", 15)
         self.text_color = "gray"
+        self.number_color = "white"
         self.border_width = 1
 
     # Функция перерисовки экрана
@@ -56,15 +57,31 @@ class Screen:
     # Функция обработки данных
     def handle_state_data(self):
         self.score_text = self.font.render("Счет", True, self.text_color)
+        self.score_number = self.font.render(
+            str(settings.SCORE), True, self.number_color
+        )
         self.level_text = self.font.render("Уровень", True, self.text_color)
+        self.level_number = self.font.render(
+            str(settings.LEVEL), True, self.number_color
+        )
         self.blocks_text = self.font.render("Блоков", True, self.text_color)
+        self.blocks_number = self.font.render(
+            str(settings.BLOCKS), True, self.number_color
+        )
         self.high_score_text = self.font.render("Лучший счет", True, self.text_color)
+        self.high_score_number = self.font.render(
+            str(settings.HIGH_SCORE), True, self.number_color
+        )
         self.next = self.font.render("Следующий", True, self.text_color)
 
         self.screen.blit(self.score_text, [550, settings.Y_START_AREA])
+        self.screen.blit(self.score_number, [575, 35])
         self.screen.blit(self.level_text, [530, 70])
+        self.screen.blit(self.level_number, [575, 95])
         self.screen.blit(self.blocks_text, [535, 120])
+        self.screen.blit(self.blocks_number, [575, 155])
         self.screen.blit(self.high_score_text, [495, 180])
+        self.screen.blit(self.high_score_number, [575, 205])
         self.screen.blit(self.next, [495, 350])
 
         pygame.draw.line(

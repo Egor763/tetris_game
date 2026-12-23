@@ -26,24 +26,6 @@ class GameEvents:
         self.screen_class.screen_game()
         self.screen_class.handle_grid()
 
-    # def rotate_block(self):
-    #     # функция поворота блока (вызывается при нажатии на пробел (также не будет поворачиваться когда находится у границ игрового поля))
-    #     if (
-    #         settings.CURRENT_BLOCK["coord"][0]
-    #         + settings.W_CELL * settings.CURRENT_BLOCK["cells_block"][2]
-    #         <= settings.X_END_AREA
-    #         and settings.CURRENT_BLOCK["coord"][0] - settings.W_CELL
-    #         >= settings.X_START_AREA
-    #         and settings.CURRENT_BLOCK["coord"][1]
-    #         + settings.H_CELL * settings.CURRENT_BLOCK["cells_block"][2]
-    #         <= settings.Y_END_AREA
-    #     ):
-    #         if settings.CURRENT_BLOCK["position"]:
-    #             settings.CURRENT_BLOCK["position"] = False
-
-    #         else:
-    #             settings.CURRENT_BLOCK["position"] = True
-
     def move_left(self, timer):
         # вызов функции движения блока с ключом left
         self.blocks.move_aside_blocks("left")
