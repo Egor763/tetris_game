@@ -114,38 +114,55 @@ class Blocks:
     def rotate_block(self):
         # получаю позицию блока
         pos_block = settings.CURRENT_BLOCK["position"]
-        # x = lib.get_current_coords()[0]
-        # y = lib.get_current_coords()[1]
 
         # условия поворота блока
         if pos_block == "r":
+            self.draw_figurs(
+                settings.CURRENT_BLOCK["coord"][0],
+                settings.CURRENT_BLOCK["coord"][1],
+                pos_block,
+                self.is_black,
+            )
             pos_block = "b"
 
         elif pos_block == "b":
+            self.draw_figurs(
+                settings.CURRENT_BLOCK["coord"][0],
+                settings.CURRENT_BLOCK["coord"][1],
+                pos_block,
+                self.is_black,
+            )
             pos_block = "l"
 
         elif pos_block == "l":
+            self.draw_figurs(
+                settings.CURRENT_BLOCK["coord"][0],
+                settings.CURRENT_BLOCK["coord"][1],
+                pos_block,
+                self.is_black,
+            )
             pos_block = "t"
 
         elif pos_block == "t":
+            self.draw_figurs(
+                settings.CURRENT_BLOCK["coord"][0],
+                settings.CURRENT_BLOCK["coord"][1],
+                pos_block,
+                self.is_black,
+            )
             pos_block = "r"
 
         # присваиваю значение координат переменной которая меняется (новый ключ)
         settings.CURRENT_BLOCK["position"] = pos_block
-
-        # TODO доделать отрисовку фигуры
-        # функция отрисовки фигуры
         self.draw_figurs(
             settings.CURRENT_BLOCK["coord"][0],
             settings.CURRENT_BLOCK["coord"][1],
             pos_block,
         )
 
-        print(pos_block)
-
     def draw_figurs(self, x, y, pos_block, k_black=False):
         # отрисовка сохраненных квадратов
-        list_keys = settings.STRUCT_BLOCKS[self.num_fig][self.position]
+        list_keys = settings.STRUCT_BLOCKS[self.num_fig][pos_block]
 
         # перебор координат в списке
         for keys in list_keys:
