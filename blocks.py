@@ -21,7 +21,7 @@ class Blocks:
         self.gray = (128, 128, 128)
         self.green = (0, 128, 0)
         self.is_black = True
-        self.num_fig = "7"
+        self.num_fig = "3"
         self.position = "r"
 
     # с помощью этой функции бросаю блок вниз
@@ -114,43 +114,77 @@ class Blocks:
     def rotate_block(self):
         # получаю позицию блока
         pos_block = settings.CURRENT_BLOCK["position"]
+        y = lib.get_current_coords()[1]
 
-        # условия поворота блока
-        if pos_block == "r":
-            self.draw_figurs(
-                settings.CURRENT_BLOCK["coord"][0],
-                settings.CURRENT_BLOCK["coord"][1],
-                pos_block,
-                self.is_black,
-            )
-            pos_block = "b"
+        list_cubs = settings.STRUCT_BLOCKS[self.num_fig][pos_block]
 
-        elif pos_block == "b":
-            self.draw_figurs(
-                settings.CURRENT_BLOCK["coord"][0],
-                settings.CURRENT_BLOCK["coord"][1],
-                pos_block,
-                self.is_black,
-            )
-            pos_block = "l"
+        k_y_last_cube = list_cubs[len(list_cubs) - 1][1]
 
-        elif pos_block == "l":
-            self.draw_figurs(
-                settings.CURRENT_BLOCK["coord"][0],
-                settings.CURRENT_BLOCK["coord"][1],
-                pos_block,
-                self.is_black,
-            )
-            pos_block = "t"
+        y_figure = y + k_y_last_cube
 
-        elif pos_block == "t":
-            self.draw_figurs(
-                settings.CURRENT_BLOCK["coord"][0],
-                settings.CURRENT_BLOCK["coord"][1],
-                pos_block,
-                self.is_black,
-            )
-            pos_block = "r"
+        lenght_block = settings.STRUCT_BLOCKS[self.num_fig]
+
+        if y_figure < settings.Y_END_AREA - settings.H_CELL:
+            if len(lenght_block) == 5:
+                # условия поворота блока
+                if pos_block == "r":
+                    self.draw_figurs(
+                        settings.CURRENT_BLOCK["coord"][0],
+                        settings.CURRENT_BLOCK["coord"][1],
+                        pos_block,
+                        self.is_black,
+                    )
+                    pos_block = "b"
+
+                elif pos_block == "b":
+                    self.draw_figurs(
+                        settings.CURRENT_BLOCK["coord"][0],
+                        settings.CURRENT_BLOCK["coord"][1],
+                        pos_block,
+                        self.is_black,
+                    )
+                    pos_block = "l"
+
+                elif pos_block == "l":
+                    self.draw_figurs(
+                        settings.CURRENT_BLOCK["coord"][0],
+                        settings.CURRENT_BLOCK["coord"][1],
+                        pos_block,
+                        self.is_black,
+                    )
+                    pos_block = "t"
+
+                elif pos_block == "t":
+                    self.draw_figurs(
+                        settings.CURRENT_BLOCK["coord"][0],
+                        settings.CURRENT_BLOCK["coord"][1],
+                        pos_block,
+                        self.is_black,
+                    )
+                    pos_block = "r"
+
+            elif len(lenght_block) == 3:
+                if pos_block == "r":
+                    self.draw_figurs(
+                        settings.CURRENT_BLOCK["coord"][0],
+                        settings.CURRENT_BLOCK["coord"][1],
+                        pos_block,
+                        self.is_black,
+                    )
+                    pos_block = "b"
+
+                else:
+                    self.draw_figurs(
+                        settings.CURRENT_BLOCK["coord"][0],
+                        settings.CURRENT_BLOCK["coord"][1],
+                        pos_block,
+                        self.is_black,
+                    )
+                    pos_block = "r"
+
+            elif len(lenght_block) == 2:
+                if pos_block == "r":
+                    pos_block = "r"
 
         # присваиваю значение координат переменной которая меняется (новый ключ)
         settings.CURRENT_BLOCK["position"] = pos_block

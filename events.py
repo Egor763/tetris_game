@@ -58,6 +58,7 @@ class Events:
 
                 # поворот блока при нажатии на пробел
                 elif event.key == pygame.K_SPACE:
+                    pygame.time.set_timer(self.USEREVENT, 0)
                     self.blocks.rotate_block()
 
                 # падение блока вниз при нажатии на стрелку вниз
@@ -81,6 +82,9 @@ class Events:
                 # блок перестает смещатся вправо при отпускании стрелки вправо
                 elif event.key == pygame.K_RIGHT:
                     settings.KEY_BUTTON = ""
+                    pygame.time.set_timer(self.USEREVENT, self.delay_time)
+
+                elif event.key == pygame.K_SPACE:
                     pygame.time.set_timer(self.USEREVENT, self.delay_time)
 
             # опускание блока вниз таймером USEREVENT
