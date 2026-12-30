@@ -5,6 +5,8 @@ from screen import Screen
 from events import Events
 
 
+# ! В словаре под каждой фигурой в 5 значении положения содержатся габариты ширина и высота фигуры
+# ! а с 1 по 4 коэффициенты увеличения при построении фигуры.
 class Tetris:
     def __init__(self):
         pygame.init()
@@ -22,8 +24,6 @@ class Tetris:
 
     def run_game(self):
         while True:
-            # self.screen_class.screen_game()
-
             # вызов функции всех событий
             self.events.set_events()
             # вызов функции установки условий активности игры

@@ -96,16 +96,18 @@ STRUCT_BLOCKS = {
     },
     "3": {
         "r": [
-            [0, 0],
-            [W_CELL, 0],
+            [0, H_CELL],
             [W_CELL, H_CELL],
-            [W_CELL * 2, H_CELL],
+            [W_CELL, 0],
+            [W_CELL * 2, 0],
+            [W_CELL * 3, H_CELL * 2],
         ],
         "b": [
             [0, 0],
             [0, H_CELL],
             [W_CELL, H_CELL],
             [W_CELL, H_CELL * 2],
+            [W_CELL * 2, H_CELL * 3],
         ],
         "color": {
             "color": "dark_blue",
@@ -192,25 +194,27 @@ STRUCT_BLOCKS = {
             [W_CELL, 0],
             [W_CELL, H_CELL],
             [W_CELL * 2, H_CELL],
+            [W_CELL * 3, H_CELL * 2],
         ],
         "b": [
-            [0, 0],
-            [0, H_CELL],
-            [W_CELL, H_CELL],
-            [W_CELL, H_CELL * 2],
-        ],
-        "l": [
-            [0, H_CELL],
-            [W_CELL, H_CELL],
-            [W_CELL, 0],
-            [W_CELL * 2, 0],
-        ],
-        "t": [
             [W_CELL, 0],
             [W_CELL, H_CELL],
             [0, H_CELL],
             [0, H_CELL * 2],
+            [W_CELL * 2, H_CELL * 3],
         ],
+        # "l": [
+        #     [0, H_CELL],
+        #     [W_CELL, H_CELL],
+        #     [W_CELL, 0],
+        #     [W_CELL * 2, 0],
+        # ],
+        # "t": [
+        #     [W_CELL, 0],
+        #     [W_CELL, H_CELL],
+        #     [0, H_CELL],
+        #     [0, H_CELL * 2],
+        # ],
         "color": {
             "color": "green",
             "color_init": (0, 128, 0),
